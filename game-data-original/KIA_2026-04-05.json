@@ -42,13 +42,272 @@
       "away": 0,
       "home": 3
     },
-    "time_zone": "Asia/Seoul"
+    "time_zone": "Asia/Seoul",
+    "actual_start_kst": "14:00",
+    "actual_end_kst": "16:23",
+    "game_duration_minutes": 143,
+    "game_duration_sec": 8580,
+    "game_time_precision": "minute",
+    "kbo_record_game_id": "20260405NCHT0",
+    "game_time_source_url": "https://raw.githubusercontent.com/team-datapopcorn/datapopcorn-assets/main/kbo-pitch-clock/data/games.csv",
+    "game_time_source_method_url": "https://datapopcorn.ai/blog/kbo-pitch-clock-game-time-analysis",
+    "inning_timing_available": false,
+    "simulated_inning_timing_available": true,
+    "timing_method": "weighted_half_innings_piecewise_interpolation_with_recorded_time_anchors",
+    "timestamp_note": "실제 경기 시작·종료 및 기존 비디오 판독 시각은 분 단위 기록을 유지(:00 표기). 그 외 이벤트와 이닝 경계는 테스트용 추정. 초 단위 실제 기록이 아님.",
+    "delay_sec_mode": "simulated_timeline_1x",
+    "half_inning_timings": [
+      {
+        "number": 1,
+        "half": "TOP",
+        "start_kst": "14:00:00",
+        "end_kst": "14:07:39",
+        "duration_sec": 459,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 1,
+        "half": "BOTTOM",
+        "start_kst": "14:07:39",
+        "end_kst": "14:15:57",
+        "duration_sec": 498,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 2,
+        "half": "TOP",
+        "start_kst": "14:15:57",
+        "end_kst": "14:24:48",
+        "duration_sec": 531,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 2,
+        "half": "BOTTOM",
+        "start_kst": "14:24:48",
+        "end_kst": "14:35:24",
+        "duration_sec": 636,
+        "runs_scored": 1,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 3,
+        "half": "TOP",
+        "start_kst": "14:35:24",
+        "end_kst": "14:42:50",
+        "duration_sec": 446,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 3,
+        "half": "BOTTOM",
+        "start_kst": "14:42:50",
+        "end_kst": "14:50:53",
+        "duration_sec": 483,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 4,
+        "half": "TOP",
+        "start_kst": "14:50:53",
+        "end_kst": "14:59:03",
+        "duration_sec": 490,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 4,
+        "half": "BOTTOM",
+        "start_kst": "14:59:03",
+        "end_kst": "15:10:24",
+        "duration_sec": 681,
+        "runs_scored": 1,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 5,
+        "half": "TOP",
+        "start_kst": "15:10:24",
+        "end_kst": "15:17:49",
+        "duration_sec": 445,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 5,
+        "half": "BOTTOM",
+        "start_kst": "15:17:49",
+        "end_kst": "15:26:05",
+        "duration_sec": 496,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 6,
+        "half": "TOP",
+        "start_kst": "15:26:05",
+        "end_kst": "15:33:57",
+        "duration_sec": 472,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 6,
+        "half": "BOTTOM",
+        "start_kst": "15:33:57",
+        "end_kst": "15:41:52",
+        "duration_sec": 475,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 7,
+        "half": "TOP",
+        "start_kst": "15:41:52",
+        "end_kst": "15:49:55",
+        "duration_sec": 483,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 7,
+        "half": "BOTTOM",
+        "start_kst": "15:49:55",
+        "end_kst": "15:57:05",
+        "duration_sec": 430,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 8,
+        "half": "TOP",
+        "start_kst": "15:57:05",
+        "end_kst": "16:04:18",
+        "duration_sec": 433,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 8,
+        "half": "BOTTOM",
+        "start_kst": "16:04:18",
+        "end_kst": "16:14:27",
+        "duration_sec": 609,
+        "runs_scored": 1,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 9,
+        "half": "TOP",
+        "start_kst": "16:14:27",
+        "end_kst": "16:23:00",
+        "duration_sec": 513,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      }
+    ],
+    "inning_timings": [
+      {
+        "number": 1,
+        "start_kst": "14:00:00",
+        "end_kst": "14:15:57",
+        "duration_sec": 957,
+        "halves_played": 2,
+        "timing_type": "simulated"
+      },
+      {
+        "number": 2,
+        "start_kst": "14:15:57",
+        "end_kst": "14:35:24",
+        "duration_sec": 1167,
+        "halves_played": 2,
+        "timing_type": "simulated"
+      },
+      {
+        "number": 3,
+        "start_kst": "14:35:24",
+        "end_kst": "14:50:53",
+        "duration_sec": 929,
+        "halves_played": 2,
+        "timing_type": "simulated"
+      },
+      {
+        "number": 4,
+        "start_kst": "14:50:53",
+        "end_kst": "15:10:24",
+        "duration_sec": 1171,
+        "halves_played": 2,
+        "timing_type": "simulated"
+      },
+      {
+        "number": 5,
+        "start_kst": "15:10:24",
+        "end_kst": "15:26:05",
+        "duration_sec": 941,
+        "halves_played": 2,
+        "timing_type": "simulated"
+      },
+      {
+        "number": 6,
+        "start_kst": "15:26:05",
+        "end_kst": "15:41:52",
+        "duration_sec": 947,
+        "halves_played": 2,
+        "timing_type": "simulated"
+      },
+      {
+        "number": 7,
+        "start_kst": "15:41:52",
+        "end_kst": "15:57:05",
+        "duration_sec": 913,
+        "halves_played": 2,
+        "timing_type": "simulated"
+      },
+      {
+        "number": 8,
+        "start_kst": "15:57:05",
+        "end_kst": "16:14:27",
+        "duration_sec": 1042,
+        "halves_played": 2,
+        "timing_type": "simulated"
+      },
+      {
+        "number": 9,
+        "start_kst": "16:14:27",
+        "end_kst": "16:23:00",
+        "duration_sec": 513,
+        "halves_played": 1,
+        "timing_type": "simulated"
+      }
+    ]
   },
   "events": [
     {
       "event_id": 1,
       "delay_sec": 0,
-      "timestamp": null,
+      "timestamp": "14:00:00",
       "event_type": "GAME_START",
       "actor_team": "ALL",
       "inning": {
@@ -78,13 +337,19 @@
         "summary": "NC 대 KIA 경기 시작 (선발 토다 대 올러)",
         "record_granularity": "game_boundary",
         "scheduled_start_kst": "14:00",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "minute",
+        "timestamp_source": "KBO scoreboard data (published CSV)",
+        "original_recorded_timestamp": "14:00"
+      },
+      "timestamp_type": "recorded_minute",
+      "elapsed_sec": 0,
+      "fast_delay_sec": 0
     },
     {
       "event_id": 2,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 459,
+      "timestamp": "14:07:39",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -113,13 +378,18 @@
       "details": {
         "summary": "1회말 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 459,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 3,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 498,
+      "timestamp": "14:15:57",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -148,13 +418,18 @@
       "details": {
         "summary": "2회초 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 957,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 4,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 177,
+      "timestamp": "14:18:54",
       "event_type": "PITCHER_STAT",
       "actor_team": "KIA",
       "inning": {
@@ -184,13 +459,18 @@
         "summary": "올러, 박건우 삼진 처리",
         "record_granularity": "selected_play",
         "stat_type": "STRIKEOUT",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 1134,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 5,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 177,
+      "timestamp": "14:21:51",
       "event_type": "PITCHER_STAT",
       "actor_team": "KIA",
       "inning": {
@@ -220,13 +500,18 @@
         "summary": "올러, 이우성 삼진 처리",
         "record_granularity": "selected_play",
         "stat_type": "STRIKEOUT",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 1311,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 6,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 177,
+      "timestamp": "14:24:48",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -255,13 +540,18 @@
       "details": {
         "summary": "2회말 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 1488,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 7,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 127,
+      "timestamp": "14:26:55",
       "event_type": "ON_BASE",
       "actor_team": "KIA",
       "inning": {
@@ -291,13 +581,18 @@
         "summary": "카스트로 좌익선상 안타 출루",
         "record_granularity": "selected_play",
         "hit_type": "좌익선상 안타",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 1615,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 8,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 127,
+      "timestamp": "14:29:02",
       "event_type": "ON_BASE",
       "actor_team": "KIA",
       "inning": {
@@ -327,13 +622,18 @@
         "summary": "한준수 볼넷 출루",
         "record_granularity": "selected_play",
         "hit_type": "볼넷",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 1742,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 9,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 128,
+      "timestamp": "14:31:10",
       "event_type": "ON_BASE",
       "actor_team": "KIA",
       "inning": {
@@ -363,13 +663,18 @@
         "summary": "김호령 우전 안타 출루",
         "record_granularity": "selected_play",
         "hit_type": "우전 안타",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 1870,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 10,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 127,
+      "timestamp": "14:33:17",
       "event_type": "SCORE",
       "actor_team": "KIA",
       "inning": {
@@ -399,13 +704,18 @@
         "summary": "정현창 2루수 땅볼 때 카스트로 득점",
         "record_granularity": "selected_play",
         "runs_scored": 1,
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 1997,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 11,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 127,
+      "timestamp": "14:35:24",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -434,13 +744,18 @@
       "details": {
         "summary": "3회초 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 2124,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 12,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 446,
+      "timestamp": "14:42:50",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -469,13 +784,18 @@
       "details": {
         "summary": "3회말 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 2570,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 13,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 483,
+      "timestamp": "14:50:53",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -504,13 +824,18 @@
       "details": {
         "summary": "4회초 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 3053,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 14,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 245,
+      "timestamp": "14:54:58",
       "event_type": "ON_BASE",
       "actor_team": "NC",
       "inning": {
@@ -540,16 +865,21 @@
         "summary": "데이비슨 좌중간 안타 출루",
         "record_granularity": "selected_play",
         "hit_type": "좌중간 안타",
-        "bases_state_known": true
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
       },
       "sub_types": [
         "OPPONENT_ON_BASE"
-      ]
+      ],
+      "timestamp_type": "simulated",
+      "elapsed_sec": 3298,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 15,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 245,
+      "timestamp": "14:59:03",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -578,13 +908,18 @@
       "details": {
         "summary": "4회말 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 3543,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 16,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 170,
+      "timestamp": "15:01:53",
       "event_type": "ON_BASE",
       "actor_team": "KIA",
       "inning": {
@@ -614,13 +949,18 @@
         "summary": "김도영 좌전 안타 출루",
         "record_granularity": "selected_play",
         "hit_type": "좌전 안타",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 3713,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 17,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 171,
+      "timestamp": "15:04:44",
       "event_type": "ON_BASE",
       "actor_team": "KIA",
       "inning": {
@@ -650,13 +990,18 @@
         "summary": "김선빈 좌전 안타 출루",
         "record_granularity": "selected_play",
         "hit_type": "좌전 안타",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 3884,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 18,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 170,
+      "timestamp": "15:07:34",
       "event_type": "SCORE",
       "actor_team": "KIA",
       "inning": {
@@ -689,13 +1034,18 @@
         "half_inning_total_runs": 1,
         "selected_play_runs": 0,
         "individual_play_unknown": true,
-        "bases_state_known": false
-      }
+        "bases_state_known": false,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 4054,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 19,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 170,
+      "timestamp": "15:10:24",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -724,13 +1074,18 @@
       "details": {
         "summary": "5회초 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 4224,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 20,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 445,
+      "timestamp": "15:17:49",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -759,13 +1114,18 @@
       "details": {
         "summary": "5회말 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 4669,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 21,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 496,
+      "timestamp": "15:26:05",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -794,13 +1154,18 @@
       "details": {
         "summary": "6회초 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 5165,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 22,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 472,
+      "timestamp": "15:33:57",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -829,13 +1194,18 @@
       "details": {
         "summary": "6회말 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 5637,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 23,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 475,
+      "timestamp": "15:41:52",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -864,13 +1234,18 @@
       "details": {
         "summary": "7회초 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 6112,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 24,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 483,
+      "timestamp": "15:49:55",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -899,13 +1274,18 @@
       "details": {
         "summary": "7회말 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 6595,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 25,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 430,
+      "timestamp": "15:57:05",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -934,13 +1314,18 @@
       "details": {
         "summary": "8회초 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 7025,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 26,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 433,
+      "timestamp": "16:04:18",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -969,13 +1354,18 @@
       "details": {
         "summary": "8회말 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 7458,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 27,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 305,
+      "timestamp": "16:09:23",
       "event_type": "SCORE",
       "actor_team": "KIA",
       "inning": {
@@ -1008,13 +1398,18 @@
         "half_inning_total_runs": 1,
         "selected_play_runs": 0,
         "individual_play_unknown": true,
-        "bases_state_known": false
-      }
+        "bases_state_known": false,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 7763,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 28,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 304,
+      "timestamp": "16:14:27",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -1043,13 +1438,18 @@
       "details": {
         "summary": "9회초 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 8067,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 29,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 513,
+      "timestamp": "16:23:00",
       "event_type": "GAME_END",
       "actor_team": "ALL",
       "inning": {
@@ -1079,8 +1479,15 @@
         "summary": "경기 종료: NC 0 - 3 KIA, KIA 승리",
         "winner": "KIA",
         "record_granularity": "game_boundary",
-        "bases_state_known": false
-      }
+        "bases_state_known": false,
+        "timestamp_precision": "minute",
+        "timestamp_source": "KBO scoreboard data (published CSV)",
+        "game_duration_minutes": 143,
+        "original_recorded_timestamp": "16:23"
+      },
+      "timestamp_type": "recorded_minute",
+      "elapsed_sec": 8580,
+      "fast_delay_sec": 5
     }
   ]
 }

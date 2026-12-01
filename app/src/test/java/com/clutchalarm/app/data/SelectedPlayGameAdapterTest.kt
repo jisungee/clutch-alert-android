@@ -16,7 +16,13 @@ class SelectedPlayGameAdapterTest {
         val records = Json.parseToJsonElement(source()).jsonObject.getValue("events").jsonArray
         assertEquals(49, timeline.events.size)
         assertEquals(GameStatus.NOT_STARTED, timeline.initialState.status)
-        assertEquals((0..48).map { it * 5000L }, timeline.events.map { it.offsetMs })
+        var offsetMs = 0L
+        val expectedOffsets = records.map { record ->
+            offsetMs += record.jsonObject.getValue("delay_sec").jsonPrimitive.long * 1000L
+            offsetMs
+        }
+        assertEquals(expectedOffsets, timeline.events.map { it.offsetMs })
+        assertEquals(15_420_000L, timeline.events.last().offsetMs)
         timeline.events.forEachIndexed { index, event ->
             val record = records[index].jsonObject
             assertEquals(record.getValue("score").jsonObject.getValue("home").jsonPrimitive.int, event.after.homeScore)
@@ -83,10 +89,12 @@ class SelectedPlayGameAdapterTest {
     }
 
     @Test fun rejectsNegativeDelayAndScoreDecreaseWithoutConfirmedReversal() {
-        assertThrows(IllegalArgumentException::class.java) {
-            SelectedPlayGameAdapter.decode(source().replaceFirst("\"delay_sec\": 5", "\"delay_sec\": -5"))
-        }
         val root = Json.parseToJsonElement(source()).jsonObject
+        val negativeDelayEvents = root.getValue("events").jsonArray.toMutableList()
+        negativeDelayEvents[1] = JsonObject(negativeDelayEvents[1].jsonObject + ("delay_sec" to JsonPrimitive(-1)))
+        assertThrows(IllegalArgumentException::class.java) {
+            SelectedPlayGameAdapter.decode(JsonObject(root + ("events" to JsonArray(negativeDelayEvents))).toString())
+        }
         val events = root.getValue("events").jsonArray.toMutableList()
         val review = events[46].jsonObject
         val score = JsonObject(mapOf("away" to JsonPrimitive(9), "home" to JsonPrimitive(8)))

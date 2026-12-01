@@ -42,13 +42,282 @@
       "away": 6,
       "home": 3
     },
-    "time_zone": "Asia/Seoul"
+    "time_zone": "Asia/Seoul",
+    "actual_start_kst": "14:01",
+    "actual_end_kst": "17:11",
+    "game_duration_minutes": 190,
+    "game_duration_sec": 11400,
+    "game_time_precision": "minute",
+    "kbo_record_game_id": "20260328LTSS0",
+    "game_time_source_url": "https://raw.githubusercontent.com/team-datapopcorn/datapopcorn-assets/main/kbo-pitch-clock/data/games.csv",
+    "game_time_source_method_url": "https://datapopcorn.ai/blog/kbo-pitch-clock-game-time-analysis",
+    "inning_timing_available": false,
+    "simulated_inning_timing_available": true,
+    "timing_method": "weighted_half_innings_piecewise_interpolation_with_recorded_time_anchors",
+    "timestamp_note": "실제 경기 시작·종료 및 기존 비디오 판독 시각은 분 단위 기록을 유지(:00 표기). 그 외 이벤트와 이닝 경계는 테스트용 추정. 초 단위 실제 기록이 아님.",
+    "delay_sec_mode": "simulated_timeline_1x",
+    "half_inning_timings": [
+      {
+        "number": 1,
+        "half": "TOP",
+        "start_kst": "14:01:00",
+        "end_kst": "14:13:57",
+        "duration_sec": 777,
+        "runs_scored": 2,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 1,
+        "half": "BOTTOM",
+        "start_kst": "14:13:57",
+        "end_kst": "14:23:13",
+        "duration_sec": 556,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 2,
+        "half": "TOP",
+        "start_kst": "14:23:13",
+        "end_kst": "14:32:11",
+        "duration_sec": 538,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 2,
+        "half": "BOTTOM",
+        "start_kst": "14:32:11",
+        "end_kst": "14:40:33",
+        "duration_sec": 502,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 3,
+        "half": "TOP",
+        "start_kst": "14:40:33",
+        "end_kst": "14:48:27",
+        "duration_sec": 474,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 3,
+        "half": "BOTTOM",
+        "start_kst": "14:48:27",
+        "end_kst": "14:57:38",
+        "duration_sec": 551,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 4,
+        "half": "TOP",
+        "start_kst": "14:57:38",
+        "end_kst": "15:09:00",
+        "duration_sec": 682,
+        "runs_scored": 1,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 4,
+        "half": "BOTTOM",
+        "start_kst": "15:09:00",
+        "end_kst": "15:18:53",
+        "duration_sec": 593,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 5,
+        "half": "TOP",
+        "start_kst": "15:18:53",
+        "end_kst": "15:27:31",
+        "duration_sec": 518,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 5,
+        "half": "BOTTOM",
+        "start_kst": "15:27:31",
+        "end_kst": "15:36:25",
+        "duration_sec": 534,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 6,
+        "half": "TOP",
+        "start_kst": "15:36:25",
+        "end_kst": "15:45:13",
+        "duration_sec": 528,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 6,
+        "half": "BOTTOM",
+        "start_kst": "15:45:13",
+        "end_kst": "15:56:14",
+        "duration_sec": 661,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 7,
+        "half": "TOP",
+        "start_kst": "15:56:14",
+        "end_kst": "16:12:02",
+        "duration_sec": 948,
+        "runs_scored": 2,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 7,
+        "half": "BOTTOM",
+        "start_kst": "16:12:02",
+        "end_kst": "16:20:12",
+        "duration_sec": 490,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 8,
+        "half": "TOP",
+        "start_kst": "16:20:12",
+        "end_kst": "16:35:41",
+        "duration_sec": 929,
+        "runs_scored": 1,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 8,
+        "half": "BOTTOM",
+        "start_kst": "16:35:41",
+        "end_kst": "16:46:59",
+        "duration_sec": 678,
+        "runs_scored": 1,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 9,
+        "half": "TOP",
+        "start_kst": "16:46:59",
+        "end_kst": "16:56:41",
+        "duration_sec": 582,
+        "runs_scored": 0,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      },
+      {
+        "number": 9,
+        "half": "BOTTOM",
+        "start_kst": "16:56:41",
+        "end_kst": "17:11:00",
+        "duration_sec": 859,
+        "runs_scored": 2,
+        "timing_type": "simulated",
+        "includes_changeover": true
+      }
+    ],
+    "inning_timings": [
+      {
+        "number": 1,
+        "start_kst": "14:01:00",
+        "end_kst": "14:23:13",
+        "duration_sec": 1333,
+        "halves_played": 2,
+        "timing_type": "simulated"
+      },
+      {
+        "number": 2,
+        "start_kst": "14:23:13",
+        "end_kst": "14:40:33",
+        "duration_sec": 1040,
+        "halves_played": 2,
+        "timing_type": "simulated"
+      },
+      {
+        "number": 3,
+        "start_kst": "14:40:33",
+        "end_kst": "14:57:38",
+        "duration_sec": 1025,
+        "halves_played": 2,
+        "timing_type": "simulated"
+      },
+      {
+        "number": 4,
+        "start_kst": "14:57:38",
+        "end_kst": "15:18:53",
+        "duration_sec": 1275,
+        "halves_played": 2,
+        "timing_type": "simulated"
+      },
+      {
+        "number": 5,
+        "start_kst": "15:18:53",
+        "end_kst": "15:36:25",
+        "duration_sec": 1052,
+        "halves_played": 2,
+        "timing_type": "simulated"
+      },
+      {
+        "number": 6,
+        "start_kst": "15:36:25",
+        "end_kst": "15:56:14",
+        "duration_sec": 1189,
+        "halves_played": 2,
+        "timing_type": "simulated"
+      },
+      {
+        "number": 7,
+        "start_kst": "15:56:14",
+        "end_kst": "16:20:12",
+        "duration_sec": 1438,
+        "halves_played": 2,
+        "timing_type": "simulated"
+      },
+      {
+        "number": 8,
+        "start_kst": "16:20:12",
+        "end_kst": "16:46:59",
+        "duration_sec": 1607,
+        "halves_played": 2,
+        "timing_type": "simulated"
+      },
+      {
+        "number": 9,
+        "start_kst": "16:46:59",
+        "end_kst": "17:11:00",
+        "duration_sec": 1441,
+        "halves_played": 2,
+        "timing_type": "simulated"
+      }
+    ]
   },
   "events": [
     {
       "event_id": 1,
       "delay_sec": 0,
-      "timestamp": null,
+      "timestamp": "14:01:00",
       "event_type": "GAME_START",
       "actor_team": "ALL",
       "inning": {
@@ -78,13 +347,19 @@
         "summary": "LOTTE 대 SAMSUNG 경기 시작 (선발 로드리게스 대 후라도)",
         "record_granularity": "game_boundary",
         "scheduled_start_kst": "14:00",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "minute",
+        "timestamp_source": "KBO scoreboard data (published CSV)",
+        "original_recorded_timestamp": "14:01"
+      },
+      "timestamp_type": "recorded_minute",
+      "elapsed_sec": 0,
+      "fast_delay_sec": 0
     },
     {
       "event_id": 2,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 194,
+      "timestamp": "14:04:14",
       "event_type": "ON_BASE",
       "actor_team": "LOTTE",
       "inning": {
@@ -114,13 +389,18 @@
         "summary": "손호영 좌중간 안타 출루",
         "record_granularity": "selected_play",
         "hit_type": "좌중간 안타",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 194,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 3,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 195,
+      "timestamp": "14:07:29",
       "event_type": "HOME_RUN",
       "actor_team": "LOTTE",
       "inning": {
@@ -154,16 +434,21 @@
         "hr_distance_m": 115,
         "exit_velocity_kmh": null,
         "pitch_type": null,
-        "bases_state_known": true
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
       },
       "sub_types": [
         "SCORE"
-      ]
+      ],
+      "timestamp_type": "simulated",
+      "elapsed_sec": 389,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 4,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 194,
+      "timestamp": "14:10:43",
       "event_type": "ON_BASE",
       "actor_team": "LOTTE",
       "inning": {
@@ -193,13 +478,18 @@
         "summary": "유강남 2루수에 맞고 굴절된 안타 출루",
         "record_granularity": "selected_play",
         "hit_type": "2루수에 맞고 굴절된 안타",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 583,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 5,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 194,
+      "timestamp": "14:13:57",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -228,13 +518,18 @@
       "details": {
         "summary": "1회말 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 777,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 6,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 185,
+      "timestamp": "14:17:02",
       "event_type": "ON_BASE",
       "actor_team": "SAMSUNG",
       "inning": {
@@ -264,16 +559,21 @@
         "summary": "구자욱 볼넷 출루",
         "record_granularity": "selected_play",
         "hit_type": "볼넷",
-        "bases_state_known": true
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
       },
       "sub_types": [
         "OPPONENT_ON_BASE"
-      ]
+      ],
+      "timestamp_type": "simulated",
+      "elapsed_sec": 962,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 7,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 186,
+      "timestamp": "14:20:08",
       "event_type": "ON_BASE",
       "actor_team": "SAMSUNG",
       "inning": {
@@ -303,16 +603,21 @@
         "summary": "디아즈 볼넷 출루",
         "record_granularity": "selected_play",
         "hit_type": "볼넷",
-        "bases_state_known": true
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
       },
       "sub_types": [
         "OPPONENT_ON_BASE"
-      ]
+      ],
+      "timestamp_type": "simulated",
+      "elapsed_sec": 1148,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 8,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 185,
+      "timestamp": "14:23:13",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -341,13 +646,18 @@
       "details": {
         "summary": "2회초 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 1333,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 9,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 538,
+      "timestamp": "14:32:11",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -376,13 +686,18 @@
       "details": {
         "summary": "2회말 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 1871,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 10,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 502,
+      "timestamp": "14:40:33",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -411,13 +726,18 @@
       "details": {
         "summary": "3회초 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 2373,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 11,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 474,
+      "timestamp": "14:48:27",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -446,13 +766,18 @@
       "details": {
         "summary": "3회말 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 2847,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 12,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 551,
+      "timestamp": "14:57:38",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -481,13 +806,18 @@
       "details": {
         "summary": "4회초 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 3398,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 13,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 341,
+      "timestamp": "15:03:19",
       "event_type": "SCORE",
       "actor_team": "LOTTE",
       "inning": {
@@ -520,13 +850,18 @@
         "half_inning_total_runs": 1,
         "selected_play_runs": 0,
         "individual_play_unknown": true,
-        "bases_state_known": false
-      }
+        "bases_state_known": false,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 3739,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 14,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 341,
+      "timestamp": "15:09:00",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -555,13 +890,18 @@
       "details": {
         "summary": "4회말 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 4080,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 15,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 593,
+      "timestamp": "15:18:53",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -590,13 +930,18 @@
       "details": {
         "summary": "5회초 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 4673,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 16,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 518,
+      "timestamp": "15:27:31",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -625,13 +970,18 @@
       "details": {
         "summary": "5회말 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 5191,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 17,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 534,
+      "timestamp": "15:36:25",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -660,13 +1010,18 @@
       "details": {
         "summary": "6회초 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 5725,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 18,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 528,
+      "timestamp": "15:45:13",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -695,13 +1050,18 @@
       "details": {
         "summary": "6회말 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 6253,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 19,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 165,
+      "timestamp": "15:47:58",
       "event_type": "PITCHER_CHANGE",
       "actor_team": "LOTTE",
       "inning": {
@@ -730,19 +1090,24 @@
       "details": {
         "summary": "로드리게스에서 정철원(으)로 투수 교체",
         "record_granularity": "selected_play",
-        "bases_state_known": true
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
       },
       "previous_pitcher": {
         "team": "LOTTE",
         "name": "로드리게스",
         "pitch_count": 101,
         "er": 0
-      }
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 6418,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 20,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 166,
+      "timestamp": "15:50:44",
       "event_type": "PITCHER_STAT",
       "actor_team": "LOTTE",
       "inning": {
@@ -772,13 +1137,18 @@
         "summary": "정철원, 김영웅 삼진 처리",
         "record_granularity": "selected_play",
         "stat_type": "STRIKEOUT",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 6584,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 21,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 165,
+      "timestamp": "15:53:29",
       "event_type": "PITCHER_STAT",
       "actor_team": "LOTTE",
       "inning": {
@@ -808,13 +1178,18 @@
         "summary": "정철원, 강민호 삼진 처리",
         "record_granularity": "selected_play",
         "stat_type": "STRIKEOUT",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 6749,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 22,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 165,
+      "timestamp": "15:56:14",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -843,13 +1218,18 @@
       "details": {
         "summary": "7회초 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 6914,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 23,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 237,
+      "timestamp": "16:00:11",
       "event_type": "PITCHER_CHANGE",
       "actor_team": "SAMSUNG",
       "inning": {
@@ -878,19 +1258,24 @@
       "details": {
         "summary": "후라도에서 육선엽(으)로 투수 교체",
         "record_granularity": "selected_play",
-        "bases_state_known": true
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
       },
       "previous_pitcher": {
         "team": "SAMSUNG",
         "name": "후라도",
         "pitch_count": 91,
         "er": 3
-      }
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 7151,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 24,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 237,
+      "timestamp": "16:04:08",
       "event_type": "ON_BASE",
       "actor_team": "LOTTE",
       "inning": {
@@ -920,13 +1305,18 @@
         "summary": "전민재 볼넷 출루",
         "record_granularity": "selected_play",
         "hit_type": "볼넷",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 7388,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 25,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 237,
+      "timestamp": "16:08:05",
       "event_type": "HOME_RUN",
       "actor_team": "LOTTE",
       "inning": {
@@ -960,16 +1350,21 @@
         "hr_distance_m": 120,
         "exit_velocity_kmh": null,
         "pitch_type": null,
-        "bases_state_known": true
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
       },
       "sub_types": [
         "SCORE"
-      ]
+      ],
+      "timestamp_type": "simulated",
+      "elapsed_sec": 7625,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 26,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 237,
+      "timestamp": "16:12:02",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -998,13 +1393,18 @@
       "details": {
         "summary": "7회말 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 7862,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 27,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 490,
+      "timestamp": "16:20:12",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -1033,13 +1433,18 @@
       "details": {
         "summary": "8회초 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 8352,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 28,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 155,
+      "timestamp": "16:22:47",
       "event_type": "PITCHER_CHANGE",
       "actor_team": "SAMSUNG",
       "inning": {
@@ -1068,19 +1473,24 @@
       "details": {
         "summary": "육선엽에서 임기영(으)로 투수 교체",
         "record_granularity": "selected_play",
-        "bases_state_known": true
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
       },
       "previous_pitcher": {
         "team": "SAMSUNG",
         "name": "육선엽",
         "pitch_count": 19,
         "er": 2
-      }
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 8507,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 29,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 155,
+      "timestamp": "16:25:22",
       "event_type": "HOME_RUN",
       "actor_team": "LOTTE",
       "inning": {
@@ -1114,16 +1524,21 @@
         "hr_distance_m": 120,
         "exit_velocity_kmh": null,
         "pitch_type": null,
-        "bases_state_known": true
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
       },
       "sub_types": [
         "SCORE"
-      ]
+      ],
+      "timestamp_type": "simulated",
+      "elapsed_sec": 8662,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 30,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 154,
+      "timestamp": "16:27:56",
       "event_type": "ON_BASE",
       "actor_team": "LOTTE",
       "inning": {
@@ -1153,13 +1568,18 @@
         "summary": "노진혁 중전 안타 출루",
         "record_granularity": "selected_play",
         "hit_type": "중전 안타",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 8816,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 31,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 155,
+      "timestamp": "16:30:31",
       "event_type": "ON_BASE",
       "actor_team": "LOTTE",
       "inning": {
@@ -1189,13 +1609,18 @@
         "summary": "한태양 우중간 안타 출루",
         "record_granularity": "selected_play",
         "hit_type": "우중간 안타",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 8971,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 32,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 155,
+      "timestamp": "16:33:06",
       "event_type": "PITCHER_CHANGE",
       "actor_team": "SAMSUNG",
       "inning": {
@@ -1224,19 +1649,24 @@
       "details": {
         "summary": "임기영에서 백정현(으)로 투수 교체",
         "record_granularity": "selected_play",
-        "bases_state_known": true
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
       },
       "previous_pitcher": {
         "team": "SAMSUNG",
         "name": "임기영",
         "pitch_count": 16,
         "er": 1
-      }
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 9126,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 33,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 155,
+      "timestamp": "16:35:41",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -1265,13 +1695,18 @@
       "details": {
         "summary": "8회말 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 9281,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 34,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 339,
+      "timestamp": "16:41:20",
       "event_type": "SCORE",
       "actor_team": "SAMSUNG",
       "inning": {
@@ -1304,13 +1739,18 @@
         "half_inning_total_runs": 1,
         "selected_play_runs": 0,
         "individual_play_unknown": true,
-        "bases_state_known": false
-      }
+        "bases_state_known": false,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 9620,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 35,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 339,
+      "timestamp": "16:46:59",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -1339,13 +1779,18 @@
       "details": {
         "summary": "9회초 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 9959,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 36,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 582,
+      "timestamp": "16:56:41",
       "event_type": "INNING_CHANGE",
       "actor_team": "ALL",
       "inning": {
@@ -1374,13 +1819,18 @@
       "details": {
         "summary": "9회말 시작",
         "record_granularity": "half_inning_boundary",
-        "bases_state_known": true
-      }
+        "bases_state_known": true,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 10541,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 37,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 430,
+      "timestamp": "17:03:51",
       "event_type": "SCORE",
       "actor_team": "SAMSUNG",
       "inning": {
@@ -1413,13 +1863,18 @@
         "half_inning_total_runs": 2,
         "selected_play_runs": 0,
         "individual_play_unknown": true,
-        "bases_state_known": false
-      }
+        "bases_state_known": false,
+        "timestamp_precision": "simulated_second",
+        "timestamp_source": "synthetic timing allocation (not broadcast timestamp)"
+      },
+      "timestamp_type": "simulated",
+      "elapsed_sec": 10971,
+      "fast_delay_sec": 5
     },
     {
       "event_id": 38,
-      "delay_sec": 5,
-      "timestamp": null,
+      "delay_sec": 429,
+      "timestamp": "17:11:00",
       "event_type": "GAME_END",
       "actor_team": "ALL",
       "inning": {
@@ -1449,8 +1904,15 @@
         "summary": "경기 종료: LOTTE 6 - 3 SAMSUNG, LOTTE 승리",
         "winner": "LOTTE",
         "record_granularity": "game_boundary",
-        "bases_state_known": false
-      }
+        "bases_state_known": false,
+        "timestamp_precision": "minute",
+        "timestamp_source": "KBO scoreboard data (published CSV)",
+        "game_duration_minutes": 190,
+        "original_recorded_timestamp": "17:11"
+      },
+      "timestamp_type": "recorded_minute",
+      "elapsed_sec": 11400,
+      "fast_delay_sec": 5
     }
   ]
 }

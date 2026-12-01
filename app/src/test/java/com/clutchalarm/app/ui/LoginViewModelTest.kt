@@ -113,14 +113,19 @@ class LoginViewModelTest {
         assertEquals(listOf("app_open"), events.map { it.name })
     }
 
-    @Test fun selectedBuildProviderHasNoSuccessUnlessItIsQa() = runTest {
+    @Test fun selectedBuildProviderMatchesConfigurationWithoutLiveRequests() = runTest {
         if (!com.clutchalarm.app.BuildConfig.DEBUG) assertFalse(AuthenticationProvider.qaLoginAvailable)
-        val result = AuthenticationProvider.create().signIn("qa@example.com", "clutch-qa")
+        val repo = AuthenticationProvider.create(InMemorySessionStore())
         if (AuthenticationProvider.qaLoginAvailable) {
-            assertEquals(AuthenticationResult.Success, result)
-            assertTrue(AuthenticationProvider.create().signIn("qa@example.com", "wrong") is AuthenticationResult.Failure)
+            assertEquals(AuthenticationResult.Success, repo.signIn("qa@example.com", "clutch-qa"))
+            assertTrue(repo.signIn("qa@example.com", "wrong") is AuthenticationResult.Failure)
+        } else if (com.clutchalarm.app.BuildConfig.API_BASE_URL.isNotBlank()) {
+            // Never send QA credentials to a deployed service from a unit test.
+            assertTrue(repo is HttpAuthenticationRepository)
+            assertEquals(SessionRestoreResult.SignedOut, repo.restoreSession())
         } else {
-            assertEquals(AuthenticationResult.Failure(AuthenticationFailure.NOT_CONFIGURED), result)
+            assertTrue(repo is UnavailableAuthenticationRepository)
+            assertEquals(AuthenticationResult.Failure(AuthenticationFailure.NOT_CONFIGURED), repo.signIn("qa@example.com", "clutch-qa"))
         }
     }
 

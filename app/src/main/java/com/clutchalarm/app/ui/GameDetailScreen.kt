@@ -113,7 +113,7 @@ fun GameDetailScreen(
                     Text(event.sourceLabel ?: event.eventType.label(), color = MaterialTheme.colorScheme.primary,
                         fontWeight = FontWeight.Bold)
                     Text(event.sourceSummary ?: event.description())
-                    if (game.batterIsLastPlayActor) Text("기록 시각 · ${event.sourceTime ?: "미상"}", style = MaterialTheme.typography.bodySmall)
+                    if (game.batterIsLastPlayActor) Text("재현 시각 · ${event.sourceTime ?: "미상"}", style = MaterialTheme.typography.bodySmall)
                 }
             }
         }

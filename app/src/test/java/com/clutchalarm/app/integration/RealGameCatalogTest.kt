@@ -7,6 +7,7 @@ import com.clutchalarm.app.data.MockGameRepository
 import com.clutchalarm.app.domain.model.*
 import com.clutchalarm.app.domain.notification.*
 import com.clutchalarm.app.domain.simulation.PlaybackStatus
+import com.clutchalarm.app.domain.simulation.PlaybackSpeed
 import com.clutchalarm.app.notification.*
 import com.clutchalarm.app.ui.*
 import kotlinx.coroutines.*
@@ -18,18 +19,18 @@ import java.security.MessageDigest
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class RealGameCatalogTest {
-    private data class Expected(val file: String, val events: Int, val away: Int, val home: Int, val sent: Int)
+    private data class Expected(val file: String, val events: Int, val away: Int, val home: Int, val sent: Int, val durationSec: Long)
     private val expected = listOf(
-        Expected("DOOSAN_2026-03-29.json", 39, 9, 6, 36),
-        Expected("HANWHA_2026-03-28.json", 49, 9, 10, 48),
-        Expected("KIA_2026-04-05.json", 29, 0, 3, 27),
-        Expected("KIWOOM_2026-04-01.json", 34, 11, 2, 31),
-        Expected("KT_2026-03-28.json", 38, 11, 7, 35),
-        Expected("LG_2026-04-01.json", 31, 2, 7, 29),
-        Expected("LOTTE_2026-03-28.json", 38, 6, 3, 35),
-        Expected("NC_2026-03-28.json", 35, 0, 6, 33),
-        Expected("SAMSUNG_2026-04-01.json", 36, 3, 13, 35),
-        Expected("SSG_2026-03-28.json", 45, 6, 7, 43),
+        Expected("DOOSAN_2026-03-29.json", 39, 9, 6, 36, 13500L),
+        Expected("HANWHA_2026-03-28.json", 49, 9, 10, 48, 15420L),
+        Expected("KIA_2026-04-05.json", 29, 0, 3, 27, 8580L),
+        Expected("KIWOOM_2026-04-01.json", 34, 11, 2, 31, 12060L),
+        Expected("KT_2026-03-28.json", 38, 11, 7, 35, 12600L),
+        Expected("LG_2026-04-01.json", 31, 2, 7, 29, 12240L),
+        Expected("LOTTE_2026-03-28.json", 38, 6, 3, 35, 11400L),
+        Expected("NC_2026-03-28.json", 35, 0, 6, 33, 10680L),
+        Expected("SAMSUNG_2026-04-01.json", 36, 3, 13, 35, 10020L),
+        Expected("SSG_2026-03-28.json", 45, 6, 7, 43, 12480L),
     )
     private fun bytes(file: String) = requireNotNull(javaClass.getResource("/games/$file")).readBytes()
     private fun info(file: String) = Json.parseToJsonElement(bytes(file).toString(Charsets.UTF_8)).jsonObject.getValue("game_info").jsonObject
@@ -66,7 +67,8 @@ class RealGameCatalogTest {
             val source = info(fixture.file)
             val listing = listings.single { it.state.gameId == source.getValue("game_id").jsonPrimitive.content }
             assertEquals(source.getValue("date").jsonPrimitive.content, listing.scenario!!.date)
-            assertEquals((fixture.events - 1) * 5000L, listing.scenario.durationMs)
+            assertEquals(fixture.durationSec, source.getValue("game_duration_sec").jsonPrimitive.long)
+            assertEquals(fixture.durationSec * 1000L, listing.scenario.durationMs)
             val fixture = expected.single { info(it.file).getValue("game_id").jsonPrimitive.content == listing.state.gameId }
             assertEquals(info(fixture.file).getValue("date").jsonPrimitive.content, listing.scenario.date)
             assertEquals(fixture.file.substringBefore('_'), listing.scenario.preparedForTeamId)
@@ -75,6 +77,7 @@ class RealGameCatalogTest {
             assertFalse(listing.scenario.description.contains("승리") || listing.scenario.description.contains("끝내기"))
         }
         assertEquals("약 4분 0초", replayDurationLabel(240_000))
+        assertEquals("약 4시간 17분 0초", replayDurationLabel(15_420_000L))
     }
 
     @Test fun all374EventsFinishThroughTheExistingViewModelWithSavedTeamsAndExpectedNotifications() = runTest {
@@ -102,8 +105,11 @@ class RealGameCatalogTest {
                     runCurrent()
                     val loaded = model.detail.value as GameDetailState.Loaded
                     assertEquals(teamId, loaded.preferredTeamId) // No temporary selection needed.
+                    // Preserve the full simulated timeline; advance the virtual clock at 10x.
+                    model.setPlaybackSpeed(PlaybackSpeed.TEN_TIMES)
+                    runCurrent()
                     model.play()
-                    advanceTimeBy(240_001)
+                    advanceTimeBy(fixture.durationSec * 100L + 1L)
                     runCurrent()
                     val detail = model.detail.value as GameDetailState.Loaded
                     assertEquals(PlaybackStatus.COMPLETED, detail.playback.status)
@@ -208,6 +214,7 @@ class RealGameCatalogTest {
                 val event = timeline.events[index]
                 val after = event.after
                 offset += record.getValue("delay_sec").jsonPrimitive.long * 1000
+                assertEquals(record.getValue("elapsed_sec").jsonPrimitive.long * 1000L, offset)
                 assertEquals(offset, event.offsetMs)
                 assertEquals(if (index == 0) timeline.initialState else timeline.events[index - 1].after, event.before)
                 assertEquals(record.getValue("score").jsonObject.getValue("away").jsonPrimitive.int, after.awayScore)

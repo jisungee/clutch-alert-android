@@ -118,7 +118,7 @@ class AccountFlowTest {
         }
     }
 
-    @Test fun onlyQaCanLoadPersistedIdentityAndDeleteAuthenticatedAccount() = runTest {
+    @Test fun qaAccountFlowAndUnauthenticatedProductionAccountAreIsolated() = runTest {
         val store = InMemorySessionStore()
         val repo = AuthenticationProvider.create(store)
         val email = "account-${UUID.randomUUID()}@example.com"
@@ -135,8 +135,16 @@ class AccountFlowTest {
             assertTrue(recreated.restoreSession() is SessionRestoreResult.Invalidated)
         } else {
             assertFalse(com.clutchalarm.app.BuildConfig.DEBUG && AuthenticationProvider.qaLoginAvailable)
-            assertEquals(AccountProfileResult.Failure(AccountFailure.NOT_CONFIGURED), repo.currentAccount())
-            assertEquals(AccountDeletionResult.Failure(AccountFailure.NOT_CONFIGURED), repo.deleteAccount())
+            val expected = if (com.clutchalarm.app.BuildConfig.API_BASE_URL.isNotBlank()) {
+                assertTrue(repo is HttpAuthenticationRepository)
+                AccountFailure.REAUTH_REQUIRED
+            } else {
+                assertTrue(repo is UnavailableAuthenticationRepository)
+                AccountFailure.NOT_CONFIGURED
+            }
+            // No credential is present; neither call should contact the server.
+            assertEquals(AccountProfileResult.Failure(expected), repo.currentAccount())
+            assertEquals(AccountDeletionResult.Failure(expected), repo.deleteAccount())
         }
     }
 

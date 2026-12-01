@@ -118,11 +118,19 @@ class SessionFlowTest {
             assertEquals(SessionRestoreResult.Authenticated, repo.restoreSession())
             assertEquals(SessionRestoreResult.Authenticated, repo.refreshSession())
             assertTrue(store.read()!!.credential.startsWith("qa-session:"))
+        } else if (com.clutchalarm.app.BuildConfig.API_BASE_URL.isNotBlank()) {
+            assertTrue(repo is HttpAuthenticationRepository)
+            // QA credentials have no server refresh token and must not be accepted.
+            val invalid = SessionRestoreResult.Invalidated(SessionInvalidReason.LOCAL_DATA_INVALID)
+            assertEquals(invalid, repo.restoreSession())
+            assertEquals(invalid, repo.refreshSession())
         } else {
+            assertTrue(repo is UnavailableAuthenticationRepository)
             assertTrue(repo.restoreSession() is SessionRestoreResult.Retryable)
             assertTrue(repo.refreshSession() is SessionRestoreResult.Retryable)
         }
         repo.signOut()
+        repo.clearLocalSession() // Production signOut revokes remotely; caller clears locally.
         assertNull(store.read())
         assertEquals(SessionRestoreResult.SignedOut, repo.restoreSession())
     }

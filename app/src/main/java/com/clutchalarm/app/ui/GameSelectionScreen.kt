@@ -83,7 +83,7 @@ private fun ReplayCard(game: GameState, scenario: GameScenario?, onSelect: (Stri
             TeamRow("홈", game.homeTeam.id, game.homeTeam.name)
             Text("1배속 예상 재생 · ${replayDurationLabel(scenario?.durationMs ?: 0)}",
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
-            Text("선별 플레이와 이닝 득점 합계 · 미상 정보는 미상으로 표시",
+            Text("선별 플레이와 이닝 득점 합계 · 세부 시각은 추정 · 미상 정보는 미상으로 표시",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
@@ -100,5 +100,6 @@ private fun TeamRow(side: String, teamId: String, name: String) {
 
 internal fun replayDurationLabel(durationMs: Long): String {
     val seconds = (durationMs + 999) / 1000
-    return "약 ${seconds / 60}분 ${seconds % 60}초"
+    return if (seconds >= 3600) "약 ${seconds / 3600}시간 ${(seconds % 3600) / 60}분 ${seconds % 60}초"
+    else "약 ${seconds / 60}분 ${seconds % 60}초"
 }

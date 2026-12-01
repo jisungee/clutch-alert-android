@@ -61,6 +61,30 @@ class HttpAuthenticationRepositoryTest {
         assertEquals("refresh-new", store.read()?.refreshToken)
     }
 
+    @Test fun duplicateRegistrationAndRejectedLoginNeverCreateSession() = runTest {
+        val store = InMemorySessionStore()
+        val repo = HttpAuthenticationRepository(store, ApiTransport { method, path, _, bearer ->
+            assertEquals("POST", method)
+            assertNull(bearer)
+            when (path) {
+                "/api/auth/signup" -> ApiResponse(409, buildJsonObject { put("detail", "EMAIL_IN_USE") })
+                "/api/auth/login" -> ApiResponse(401)
+                else -> error("Unexpected request")
+            }
+        })
+        assertEquals(RegistrationResult.Failure(RegistrationFailure.EMAIL_IN_USE), repo.signUp("a@example.com", "password123"))
+        assertEquals(AuthenticationResult.Failure(AuthenticationFailure.INVALID_CREDENTIALS), repo.signIn("a@example.com", "wrong"))
+        assertNull(store.read())
+    }
+
+    @Test fun networkFailureNeverAuthenticatesOrRegisters() = runTest {
+        val store = InMemorySessionStore()
+        val repo = HttpAuthenticationRepository(store, ApiTransport { _, _, _, _ -> throw IOException("offline") })
+        assertEquals(RegistrationResult.Failure(RegistrationFailure.NETWORK), repo.signUp("a@example.com", "password123"))
+        assertEquals(AuthenticationResult.Failure(AuthenticationFailure.NETWORK), repo.signIn("a@example.com", "password123"))
+        assertNull(store.read())
+    }
+
     @Test fun deletionRequiresConfirmedServerResponse() = runTest {
         val store = InMemorySessionStore().apply {
             write(StoredSession("access", Long.MAX_VALUE - 1, refreshToken = "refresh", refreshExpiresAtMillis = Long.MAX_VALUE))

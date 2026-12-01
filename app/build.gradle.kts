@@ -24,6 +24,7 @@ android {
         versionCode = 1
         versionName = "0.1.0"
         manifestPlaceholders["appLabel"] = "@string/app_name"
+        vectorDrawables.useSupportLibrary = true
     }
 
     // QA success code is absent from ordinary debug AND all release builds.

@@ -122,8 +122,11 @@ class MockScenarioIntegrationTest {
                 runCurrent()
                 assertTrue(viewModel.loaded().notificationsEnabled)
                 viewModel.selectPreferredTeam(game.homeTeam.id)
+                val durationMs = games.scenarios.getValue(game.gameId).durationMs
+                viewModel.setPlaybackSpeed(PlaybackSpeed.TEN_TIMES)
+                runCurrent()
                 viewModel.play()
-                step(240_001)
+                step((durationMs + 9L) / 10L + 1L)
                 assertEquals(game.gameId, PlaybackStatus.COMPLETED, viewModel.loaded().playback.status)
                 if (game.gameId == "pdf-snapshot-test") {
                     assertEquals(GameStatus.FINISHED, viewModel.loaded().playback.gameState.status)
