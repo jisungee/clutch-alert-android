@@ -169,34 +169,90 @@ ORDER BY installation_id, name;
 - 연구 MVP 기준으로 API 계약을 새로 결정했다. 운영 전 이메일 인증/재설정, 보안 검토, 분산 rate limiting, DB migrations/백업, 수집 인증 및 동의·보존 정책, 기기 장애/오프라인·권한·회귀 테스트 필요.
 
 
-## 8. 내장 QA 로그인 제거 검증 (2026-12-02)
+## 8. 내장 QA 로그인 제거 및 배포 서버 검증 (2026-12-02 KST)
 
-기준 커밋: `origin/feature/backend`의 `4dfd2d5055066ec067b9d3c8424f273ddbdfe96a`.
-작업 시작 시 로컬 변경은 없었다. 기존 로컬 브랜치는 보존하고 `codex/remove-qa-login`에서 작업했다.
+### 변경 및 Git 기준
 
-- `src/behaviorQa`의 인증 제공자, 고정 계정, QA 로그인/가입/탈퇴 문구를 제거했다.
-- 기존 `src/productionAuth`의 서버 인증 제공자와 일반 화면 문구를 `src/main`으로 이동했다.
-- `qaLoginAvailable`, QA 로그인 안내, 홈의 QA 로그인 복귀 버튼 및 ViewModel 전환을 제거했다.
-- Gradle의 인증 소스 선택을 제거했다. `behaviorQa`, `QA_DIAGNOSTICS`, 별도 디버그 앱 ID 및 행동/알림 진단은 유지했다.
-- `AuthenticationRepository`, HTTP 인증, Keystore 세션 저장 및 행동 이벤트 전송 구현은 수정하지 않았다. 단위 테스트의 인증 대역도 유지했다.
-- `:app:assembleDebug`, `:app:testDebugUnitTest`, `:app:bundleRelease` 성공. Android 단위 테스트 153개, 실패/오류/건너뜀 0개.
-- 서버 기존 pytest: 임시 SQLite에서 11개 통과. 회원가입, 로그인, 토큰 갱신, 로그아웃, 탈퇴 및 이벤트 중복/횟수 검증 포함. Starlette/httpx 사용 중단 예고 경고 1개.
-- 최초 Gradle 데몬 연결 실패 후 `--no-daemon --max-workers=2 "-Dorg.gradle.jvmargs=-Xmx1536m -Dfile.encoding=UTF-8" "-Pkotlin.compiler.execution.strategy=in-process"`로 성공했다.
-- AAB: `app/build/outputs/bundle/release/app-release.aab`. 서버 주소 미설정, 업로드 키 서명 없음. Play 업로드용 최종 산출물이 아니다.
-- `python tools/audit-auth-artifact.py app/build/outputs/bundle/release/app-release.aab` 통과. 압축 해제된 모든 항목에서 제거한 구현명/자격증명/전용 문구를 UTF-8 및 UTF-16으로 검사했다. 상세 SHA-256과 검사 결과는 `qa-login-removal-aab-audit.json` 참조. 디버그 APK도 동일 검사 통과.
-- `-PbehaviorQa=true -PapiBaseUrl=https://auth-test.invalid`로 디버그 빌드와 단위 테스트 153개도 통과했다. 이 주소는 단위 테스트의 서버 인증 제공자 선택을 확인하기 위한 미사용 주소이며 실제 요청하지 않았다. 진단 옵션 활성 APK에도 QA 인증 흔적이 없었다(`qa-login-removal-diagnostics-audit.json`).
-- 실제 배포 서버 로그인, 앱 프로세스 재실행 후 Keystore 세션 복원, 서버에 행동 이벤트 도착 확인은 미검증이다. 연결된 ADB 기기가 없고 서버 주소/계정 정보도 대기 중이다. 단위 테스트의 저장소 재생성 검증은 실제 앱 재실행 검증을 대신하지 않는다.
-- 사용자 후속 지시에 따라 서버 정보 수령 및 실제 서버 검증 전 커밋/푸시는 보류한다. 서버 DB 계정 삭제와 Play Console 업로드는 수행하지 않았다.
+작업 시작 시 로컬 변경은 없었다. 최신 서버 연동 브랜치 `origin/feature/backend`의
+`4dfd2d5055066ec067b9d3c8424f273ddbdfe96a`를 기준으로 `codex/remove-qa-login`에서 작업했다.
+검증을 재개한 시점에는 QA 제거 커밋 `9b6e99184e97fff44835a15ca247b35941c21844`가 이미 로컬과 원격에 반영되어 있었다.
+기존 커밋을 보존하고 검증 증거만 후속 커밋으로 추가한다.
 
+- `src/behaviorQa`의 인증 제공자·고정 계정·QA 로그인/가입/탈퇴 문구 제거.
+- `src/productionAuth`의 서버 인증 제공자와 일반 화면 문구를 `src/main`으로 이동.
+- `qaLoginAvailable`, 로그인 안내, 홈의 QA 로그인 복귀 버튼 및 ViewModel 전환 제거.
+- Gradle의 인증 소스 선택 제거. 로그인과 무관한 `behaviorQa` 진단 옵션, `QA_DIAGNOSTICS`, 별도 디버그 앱 ID 및 행동/알림 진단은 유지.
+- `AuthenticationRepository`, HTTP 인증, Keystore 세션 저장 및 행동 이벤트 전송 구현은 최종 변경하지 않았다. 테스트 인증 대역도 유지했다.
 
-### 배포 서버 주소 적용 및 에뮬레이터 준비 (2026-12-02 KST)
+### 빌드·기존 테스트
 
-- 사용자 지정 서버: `https://clutch-alarm-api.onrender.com`. `-PapiBaseUrl`로만 전달하고 `behaviorQa=true`는 사용하지 않았다.
-- `:app:assembleDebug :app:testDebugUnitTest :app:bundleRelease` 성공. 단위 테스트 153개, 실패/오류/건너뜀 0개.
-- APK 및 AAB의 DEX에서 지정 서버 주소 포함, 서버 인증 구현 포함, 제거 대상 QA 인증 흔적 없음 확인. `qa-login-removal-device-apk-audit.json`, 갱신된 `qa-login-removal-aab-audit.json` 참조.
-- 현재 AAB는 배포 주소가 적용됐지만 업로드 키 서명은 없다(`jarsigner -verify`: unsigned). Play Console 업로드 미수행.
-- 17:06:10 KST PC에서 `/health` 재시도 결과 HTTP 403, HTML Cloudflare 확인 페이지. JSON health 성공으로 간주하지 않는다. 에뮬레이터 브라우저는 첫 실행 화면으로 인해 health 응답 미확인.
-- 17:07 KST `Medium_Phone` / `emulator-5554` / Android 16(API 36)에 `adb install -r` 성공. 기존 서명으로 업데이트됐고 앱/데이터를 삭제하지 않았다. 설치된 앱 ID `com.clutchalarm.app`, `QA_DIAGNOSTICS=false`, 지정 API 주소 확인.
-- 로그인 화면을 열어 사용자 직접 계정 입력을 기다린다. 계정 식별자와 로그인 실행 시간은 입력 완료 후 기록하며 비밀번호는 수집·저장하지 않는다.
-- 실제 로그인, 프로세스 종료 후 세션 복원, 행동 이벤트 4종의 앱 API 응답은 아직 미확인. 서버 DB/관리 조회 권한이 제공되지 않아 서버 저장 결과는 별도로 미확인 상태다. API ACK를 서버 DB 직접 조회 결과로 대체하지 않는다.
-- 원격 fetch 후 `origin/feature/backend`는 여전히 `4dfd2d5055066ec067b9d3c8424f273ddbdfe96a`. 실제 검증 통과 조건이 충족되지 않아 커밋/푸시하지 않았다.
+배포와 기기 검증은 모두 `https://clutch-alarm-api.onrender.com`을 `-PapiBaseUrl`로 전달하며
+`behaviorQa=true`를 사용하지 않는다. 초기 진단 옵션 회귀 검증 결과는 별도 과거 증거(`qa-login-removal-diagnostics-audit.json`)다.
+
+```powershell
+.\gradlew.bat "-PapiBaseUrl=https://clutch-alarm-api.onrender.com" :app:assembleDebug :app:testDebugUnitTest :app:bundleRelease
+python tools/audit-auth-artifact.py app/build/outputs/bundle/release/app-release.aab --expected-origin https://clutch-alarm-api.onrender.com
+```
+
+최초 Gradle 데몬 연결 실패 후 안정 실행 옵션으로 `--no-daemon --max-workers=2 "-Dorg.gradle.jvmargs=-Xmx1536m -Dfile.encoding=UTF-8" "-Pkotlin.compiler.execution.strategy=in-process"`를 사용했다.
+Android 단위 테스트 153개 통과(실패/오류/건너뜀 0), 디버그 빌드 및 릴리스 AAB 빌드 성공.
+서버 pytest 11개 통과(임시 SQLite, Starlette/httpx 사용 중단 예고 경고 1개).
+회원가입, 로그아웃, 탈퇴, 갱신 및 이벤트 중복/횟수는 기존 Kotlin/서버 테스트로 회귀 검증했다.
+배포 서버의 실제 회원가입·로그아웃·탈퇴는 이번 기기 시나리오에서 실행하지 않았다. 기존 검증 계정을 삭제하지 않았다.
+
+### 실제 로그인 및 프로세스 재실행
+
+기기: `Medium_Phone`, `emulator-5554`, Android 16 / API 36.
+기존 앱에 `adb install -r` 성공; 서명 충돌, 앱 삭제, 데이터 초기화 없음.
+사용자가 검증 계정 `test@test.com`을 화면에서 직접 입력했다. 비밀번호·인증 토큰은 소스·보고서·로그에 저장하지 않았다.
+
+| KST 시각 | 실제 관찰 |
+|---|---|
+| 17:06:10 | PC `/health`: HTTP 403 Cloudflare HTML. 서버 정상으로 판정하지 않음 |
+| 17:19:19.991 | Android 직접 `/health`: HTTP 200, `status=ok`, `service=clutch-alarm` |
+| 17:19:46.183 | PID 3642, `authenticated source=login`, 삼성 홈 표시 |
+| 17:20:13 | `am force-stop` 후 `pidof` 공백 확인, 앱 재실행 |
+| 17:20:14.977 | 새 PID 4332, `restore result=AUTHENTICATED`, 비밀번호 재입력 없이 홈 복귀 |
+| 17:20 이후 | 마이페이지에서 서버 계정 `test@test.com`, 삼성 라이온즈·알림 15/16 유지 확인 |
+| 17:25:19.774 | 관찰 코드 없는 최종 APK 업데이트 후 새 PID 8206에서 `restore result=AUTHENTICATED`, 홈 표시 |
+
+초기 에뮬레이터 종료 후 재시작에서는 Quick Boot가 11월 10일의 과거 앱 상태를 복원했다.
+이 결과는 세션 검증에서 제외했다. 스냅샷을 로드하지 않는 콜드 부팅 후 최신 APK를 재설치하고 사용자 로그인부터 다시 수행했다.
+이후 검증은 에뮬레이터를 재부팅하지 않고 앱 프로세스만 종료했다.
+
+### 행동 이벤트: 앱 API 응답과 서버 저장 조회 구분
+
+실제 사용자 지표에서 제외할 검증 계정은 `test@test.com`, 설치 ID는
+`a9442cbe-1d28-4190-b350-95536144df65`다. 유효 이벤트 시각은 아래와 같으며,
+준비·최초 로그인 시도의 추가 이벤트가 섞일 수 있으므로 2026-12-02 17:07 KST부터 최종 검증 종료까지도 테스트 구간으로 구분한다.
+관찰용 APK에서 프로세스 재실행 때문에 서로 다른 `app_open` 이벤트 2개가 ACK됐고, 임시 코드를 제거한 최종 APK 재실행에서도 추가 `app_open` 1개가 생성됐다. 최종 추가 이벤트의 ACK는 관찰 코드 제거 후이므로 직접 기록하지 않았다.
+
+| 이벤트 | KST API ACK 시각 | 앱에서 확인한 API 응답 | 서버 DB 직접 조회 |
+|---|---|---|---|
+| app_open | 17:19:22.363 / 17:20:15.191 | HTTP 200, event_id 일치, stored | 미확인 |
+| first_done | 17:21:23.031 | HTTP 200, event_id 일치, stored | 미확인 |
+| repeat_done (settings_resave) | 17:22:03.618 | HTTP 200, event_id 일치, stored | 미확인 |
+| drop | 17:22:38.593 | HTTP 200, event_id 일치, stored | 미확인 |
+
+`app_open` 최초 이벤트의 동일 ID 재시도에는 HTTP 200 / duplicate도 관찰했다.
+실제 경기 시작 시스템 알림(설치 sequence=1)을 눌러 `first_done`을 발생시켰다. ADB Intent로 열람을 대체하지 않았다.
+알림 설정값을 그대로 재저장하여 `repeat_done(settings_resave)`, 일부 항목을 편집한 뒤 저장 없이 뒤로 이동하여 `drop`을 발생시켰다.
+미저장 편집 후 기존 15/16 설정이 유지됐다. 반복 알림 열람의 실제 API 전송은 별도로 실행하지 않았으며 해당 분기는 단위 테스트 범위다.
+
+서버 DB/관리 조회 권한이 제공되지 않아 **저장 결과 직접 조회는 미확인**이다.
+`stored` ACK는 서버 API의 응답으로만 기록하며 DB 직접 확인과 동일하게 취급하지 않는다.
+이벤트 ID·발생 시각·ACK 세부 내용은 `qa-login-removal-device-results.json`, 필터링한 기기 로그는 `qa-login-removal-device-log.txt`에 기록했다.
+
+관찰을 위해 health 상태와 이벤트 ACK 메타데이터만 출력하는 임시 디버그 코드를 사용했고,
+최종 빌드·커밋 전 제거했다. 요청/응답의 비밀번호·토큰은 출력하지 않았다.
+
+### 릴리스 산출물 및 제외 범위
+
+AAB: `app/build/outputs/bundle/release/app-release.aab`.
+APK: `app/build/outputs/apk/debug/app-debug.apk`(디버그 키 서명).
+AAB는 배포 서버 주소가 DEX에 반영됐으며 업로드 키로 서명하지 않은 **unsigned** 상태다.
+`jarsigner -verify`로 unsigned 확인. Play Console 업로드는 수행하지 않았다.
+
+압축 해제된 번들 전체 항목을 UTF-8/UTF-16으로 검사해 QA 인증 구현명·고정 자격증명·전용 문구가 없고 서버 인증 구현이 포함됨을 확인했다.
+지정 서버 주소도 DEX에 존재한다. 최종 SHA-256과 검사 결과는 `qa-login-removal-aab-audit.json`, `qa-login-removal-device-apk-audit.json` 참조.
+서버 DB 테스트 계정 삭제는 범위 밖으로 수행하지 않았다.

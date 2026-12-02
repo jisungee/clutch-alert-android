@@ -1,0 +1,123 @@
+{
+  "server": "https://clutch-alarm-api.onrender.com",
+  "device": "Medium_Phone / emulator-5554 / Android 16 API 36",
+  "account": "test@test.com",
+  "password_recorded": false,
+  "login_time_kst": "2026-12-02T17:19:46.183+09:00",
+  "session_restore": {
+    "previous_pid": 3642,
+    "process_exit_confirmed": true,
+    "new_pid": 4332,
+    "time_kst": "2026-12-02T17:20:14.977+09:00",
+    "result": "AUTHENTICATED",
+    "home_displayed": true,
+    "account_displayed": "test@test.com"
+  },
+  "health": {
+    "time_kst": "2026-12-02T17:19:19.991+09:00",
+    "http_status": 200,
+    "body": {
+      "status": "ok",
+      "service": "clutch-alarm"
+    },
+    "source": "Android direct HTTP probe"
+  },
+  "events": [
+    {
+      "time_kst": "2026-12-02T17:19:21.132000+09:00",
+      "pid": 3642,
+      "name": "app_open",
+      "event_id": "54f563c7-8ef7-4578-9f16-b8f0e9becbf9",
+      "installation_id": "a9442cbe-1d28-4190-b350-95536144df65",
+      "occurred_at_millis": 1796199561132,
+      "http_status": 200,
+      "ack_event_id": "54f563c7-8ef7-4578-9f16-b8f0e9becbf9",
+      "ack_status": "stored"
+    },
+    {
+      "time_kst": "2026-12-02T17:19:21.132000+09:00",
+      "pid": 3642,
+      "name": "app_open",
+      "event_id": "54f563c7-8ef7-4578-9f16-b8f0e9becbf9",
+      "installation_id": "a9442cbe-1d28-4190-b350-95536144df65",
+      "occurred_at_millis": 1796199561132,
+      "http_status": 200,
+      "ack_event_id": "54f563c7-8ef7-4578-9f16-b8f0e9becbf9",
+      "ack_status": "duplicate"
+    },
+    {
+      "time_kst": "2026-12-02T17:20:14.495000+09:00",
+      "pid": 4332,
+      "name": "app_open",
+      "event_id": "5f63c0ed-7100-43f4-bf08-7147200c3ba5",
+      "installation_id": "a9442cbe-1d28-4190-b350-95536144df65",
+      "occurred_at_millis": 1796199614495,
+      "http_status": 200,
+      "ack_event_id": "5f63c0ed-7100-43f4-bf08-7147200c3ba5",
+      "ack_status": "stored"
+    },
+    {
+      "time_kst": "2026-12-02T17:21:22.571000+09:00",
+      "pid": 4332,
+      "name": "first_done",
+      "event_id": "35ce8200-2e42-47e8-8fe6-d349398dec3f",
+      "installation_id": "a9442cbe-1d28-4190-b350-95536144df65",
+      "occurred_at_millis": 1796199682571,
+      "http_status": 200,
+      "ack_event_id": "35ce8200-2e42-47e8-8fe6-d349398dec3f",
+      "ack_status": "stored"
+    },
+    {
+      "time_kst": "2026-12-02T17:22:03.284000+09:00",
+      "pid": 4332,
+      "name": "repeat_done",
+      "event_id": "ff680ff5-1d1a-431b-8d29-a67bb31d48b1",
+      "installation_id": "a9442cbe-1d28-4190-b350-95536144df65",
+      "occurred_at_millis": 1796199723284,
+      "http_status": 200,
+      "ack_event_id": "ff680ff5-1d1a-431b-8d29-a67bb31d48b1",
+      "ack_status": "stored"
+    },
+    {
+      "time_kst": "2026-12-02T17:22:38.124000+09:00",
+      "pid": 4332,
+      "name": "drop",
+      "event_id": "bd5acd56-ab1b-4a3a-8204-fec78c87878d",
+      "installation_id": "a9442cbe-1d28-4190-b350-95536144df65",
+      "occurred_at_millis": 1796199758124,
+      "http_status": 200,
+      "ack_event_id": "bd5acd56-ab1b-4a3a-8204-fec78c87878d",
+      "ack_status": "stored"
+    }
+  ],
+  "server_storage_query": {
+    "status": "unverified",
+    "reason": "No server DB/admin read access; API ACK is recorded separately"
+  },
+  "instrumentation": "Temporary debug-only health/event ACK logging; removed before final build and commit",
+  "quick_boot_note": "Initial reboot restored November 10 snapshot; excluded from valid evidence. Cold boot without snapshot loading, reinstall and user login performed. No app uninstall or data clearing.",
+  "final_apk_session_restore": {
+    "pid": 8206,
+    "time_kst": "2026-12-02T17:25:19.774+09:00",
+    "result": "AUTHENTICATED",
+    "home_displayed": true,
+    "temporary_instrumentation_absent": true,
+    "sha256": "05859b3f84f601e4a962d341ce0b642edc353be2feb0eb30c67975ce3222a642"
+  },
+  "test_metrics_exclusion_window_kst": {
+    "from": "2026-12-02T17:07:00+09:00",
+    "through": "2026-12-02T17:25:58.675447+09:00",
+    "note": "Includes initial login attempt, two observed ACKed app_open IDs and one additional final APK restart app_open; do not treat this as an exact overall event count."
+  },
+  "final_validation": {
+    "android_unit_tests": 153,
+    "android_failures": 0,
+    "server_tests": 11,
+    "server_failures": 0,
+    "builds": [
+      "assembleDebug",
+      "bundleRelease"
+    ],
+    "aab_unsigned": true
+  }
+}

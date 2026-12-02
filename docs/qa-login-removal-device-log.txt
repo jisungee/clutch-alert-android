@@ -1,0 +1,22 @@
+--------- beginning of main
+12-02 08:19:19.991 I/ClutchVerification( 3642): health status=200 body={"status":"ok","service":"clutch-alarm"}
+12-02 08:19:20.317 I/ClutchSession( 3642): restore state=CHECKING
+12-02 08:19:20.327 I/ClutchSession( 3642): restore result=SIGNED_OUT
+12-02 08:19:21.151 D/ClutchBehavior( 3642): process=f1ec6903-d4d9-40ed-a4af-244ea0dc0584 {"name":"app_open"}
+12-02 08:19:22.363 I/ClutchVerification( 3642): event name=app_open id=54f563c7-8ef7-4578-9f16-b8f0e9becbf9 installation=a9442cbe-1d28-4190-b350-95536144df65 occurred=1796199561132 http=200 ackId=54f563c7-8ef7-4578-9f16-b8f0e9becbf9 ackStatus=stored
+12-02 08:19:22.683 I/ClutchVerification( 3642): event name=app_open id=54f563c7-8ef7-4578-9f16-b8f0e9becbf9 installation=a9442cbe-1d28-4190-b350-95536144df65 occurred=1796199561132 http=200 ackId=54f563c7-8ef7-4578-9f16-b8f0e9becbf9 ackStatus=duplicate
+12-02 08:19:46.183 I/ClutchSession( 3642): authenticated source=login
+12-02 08:20:13.758 I/ClutchVerification( 4332): health status=200 body={"status":"ok","service":"clutch-alarm"}
+12-02 08:20:14.197 I/ClutchSession( 4332): restore state=CHECKING
+12-02 08:20:14.503 D/ClutchBehavior( 4332): process=8d04460b-5a9f-43d3-b27f-128932818294 {"name":"app_open"}
+12-02 08:20:14.977 I/ClutchSession( 4332): restore result=AUTHENTICATED
+12-02 08:20:15.191 I/ClutchVerification( 4332): event name=app_open id=5f63c0ed-7100-43f4-bf08-7147200c3ba5 installation=a9442cbe-1d28-4190-b350-95536144df65 occurred=1796199614495 http=200 ackId=5f63c0ed-7100-43f4-bf08-7147200c3ba5 ackStatus=stored
+12-02 08:21:22.590 D/ClutchBehavior( 4332): process=8d04460b-5a9f-43d3-b27f-128932818294 {"name":"first_done","notificationId":"ce4e8dac-89ce-4fe8-b80a-988e6779de7b:1","notificationSequence":1,"installationId":"a9442cbe-1d28-4190-b350-95536144df65","gameId":"20260401_SAMSUNG_DOOSAN_01"}
+12-02 08:21:23.031 I/ClutchVerification( 4332): event name=first_done id=35ce8200-2e42-47e8-8fe6-d349398dec3f installation=a9442cbe-1d28-4190-b350-95536144df65 occurred=1796199682571 http=200 ackId=35ce8200-2e42-47e8-8fe6-d349398dec3f ackStatus=stored
+12-02 08:22:03.303 D/ClutchBehavior( 4332): process=8d04460b-5a9f-43d3-b27f-128932818294 {"name":"repeat_done","action":"settings_resave","flowId":"ec88c8a2-890e-4b01-b55c-e308385224a9"}
+12-02 08:22:03.618 I/ClutchVerification( 4332): event name=repeat_done id=ff680ff5-1d1a-431b-8d29-a67bb31d48b1 installation=a9442cbe-1d28-4190-b350-95536144df65 occurred=1796199723284 http=200 ackId=ff680ff5-1d1a-431b-8d29-a67bb31d48b1 ackStatus=stored
+12-02 08:22:38.134 D/ClutchBehavior( 4332): process=8d04460b-5a9f-43d3-b27f-128932818294 {"name":"drop","flowId":"992c5179-8e72-4432-b4ff-a5c4e3cccab5"}
+12-02 08:22:38.593 I/ClutchVerification( 4332): event name=drop id=bd5acd56-ab1b-4a3a-8204-fec78c87878d installation=a9442cbe-1d28-4190-b350-95536144df65 occurred=1796199758124 http=200 ackId=bd5acd56-ab1b-4a3a-8204-fec78c87878d ackStatus=stored
+12-02 08:25:18.811 I/ClutchSession( 8206): restore state=CHECKING
+12-02 08:25:19.095 D/ClutchBehavior( 8206): process=73710de4-f69f-4e08-b2fd-b5880b00e3a0 {"name":"app_open"}
+12-02 08:25:19.774 I/ClutchSession( 8206): restore result=AUTHENTICATED
