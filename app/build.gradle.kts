@@ -1,3 +1,4 @@
+
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -7,8 +8,11 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
-val apiBaseUrl = providers.gradleProperty("apiBaseUrl").orElse("").get().trim().trimEnd('/')
-require(apiBaseUrl.isEmpty() || Regex("https://[A-Za-z0-9.-]+(?::[0-9]+)?").matches(apiBaseUrl)) {
+val apiBaseUrl = providers.gradleProperty("apiBaseUrl")
+    .orElse("").get().trim().trimEnd('/')
+
+require(apiBaseUrl.isEmpty() ||
+    Regex("https://[A-Za-z0-9.-]+(?::[0-9]+)?").matches(apiBaseUrl)) {
     "apiBaseUrl must be an HTTPS origin (e.g. https://your-service.onrender.com)"
 }
 
@@ -27,17 +31,41 @@ android {
         vectorDrawables.useSupportLibrary = true
     }
 
+    // 정식 배포용 릴리스 서명 설정
+    signingConfigs {
+        create("release") {
+            storeFile = file(
+                "${System.getProperty("user.home")}/clutch-signing/clutch-release.jks"
+            )
+            storePassword = System.getenv("CLUTCH_KEYSTORE_PASSWORD")
+            keyAlias = "clutch"
+            keyPassword = System.getenv("CLUTCH_KEY_PASSWORD")
+        }
+    }
+
     buildTypes {
         getByName("debug") {
-            // Optional behavior diagnostics retain their own debug app identity.
+            // 기존 디버그 설정 유지
             if (providers.gradleProperty("behaviorQa").orNull == "true") {
                 applicationIdSuffix = ".behaviorqa"
                 versionNameSuffix = "-behaviorqa"
                 manifestPlaceholders["appLabel"] = "ClutchAlarm QA"
             }
-            buildConfigField("boolean", "QA_DIAGNOSTICS", (providers.gradleProperty("behaviorQa").orNull == "true").toString())
+
+            buildConfigField(
+                "boolean",
+                "QA_DIAGNOSTICS",
+                (providers.gradleProperty("behaviorQa").orNull == "true").toString()
+            )
         }
-        getByName("release") { buildConfigField("boolean", "QA_DIAGNOSTICS", "false") }
+
+        getByName("release") {
+            // 정식 배포용 서명 적용
+            signingConfig = signingConfigs.getByName("release")
+
+            // QA 진단 기능 비활성화
+            buildConfigField("boolean", "QA_DIAGNOSTICS", "false")
+        }
     }
 
     buildFeatures {
