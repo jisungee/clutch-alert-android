@@ -1,6 +1,6 @@
 # 클러치알림 서버 연동 구현 / 배포 안내
 
-기준: 첨부된 `codex/handoff-20261127` 소스. 기존 10경기, 알림 규칙, 화면, QA 인증은 유지한다.
+기준: 첨부된 `codex/handoff-20261127` 소스. 기존 10경기, 알림 규칙, 화면은 유지한다. 내장 QA 인증은 제거되어 모든 빌드가 서버 인증을 사용한다.
 이 문서는 새 구현에 해당하며 기존 `server-handoff.md` / `final-qa-report.md`는 이전 클라이언트 QA 증거이다.
 
 ## 1. 기존 GitHub 작업 폴더에 적용
@@ -102,7 +102,7 @@ Koyeb 사용 시 동일 GitHub 브랜치, Work Directory `server`, Buildpack, Ru
 ## 4. Android 앱 빌드
 
 JDK17, SDK36, ADB 필요. 프로젝트 루트에서 서버 주소를 Gradle 속성으로 주입한다.
-`API_BASE_URL`이 비어 있으면 기존 미연동 상태이며 QA 빌드는 실제 서버로 요청하지 않는다.
+`API_BASE_URL`이 비어 있으면 미연동 상태이며 로그인할 수 없다. 모든 빌드에서 동일한 서버 인증 경로를 사용한다.
 
 Linux/macOS:
 
@@ -122,7 +122,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 `YOUR-SERVICE`를 본인 Render 주소로 교체. 테스트는 URL 없이 실행해 실서버 접근을 방지한다.
 기존 APK와 서명이 다르면 업데이트가 실패할 수 있다. 기존 사용자의 데이터 삭제를 강행하지 말고 새 테스트 기기 또는 동일 서명 사용.
-릴리스 APK는 별도 서명 필요. `-PbehaviorQa=true`는 기존 테스트용 모의 인증이며 실제 서버용 빌드에는 사용하지 않는다.
+릴리스 APK는 별도 서명 필요. `-PbehaviorQa=true`는 디버그 행동 이벤트 진단과 별도 앱 ID만 활성화한다. 모의 인증이나 고정 계정을 제공하지 않는다.
 
 ## 5. API 계약 및 설계 선택
 
@@ -167,3 +167,36 @@ ORDER BY installation_id, name;
 - Android Gradle wrapper 실행 시 services.gradle.org DNS 실패로 Gradle 다운로드가 불가능했고 Android SDK도 없어 신규 Android 컴파일·단위 테스트·실기기 테스트 미실행. 신규 Kotlin 테스트 3개 포함. 기존 149개는 이전 인계 버전 결과이며 이번 변경 후 결과로 간주하지 않는다.
 - Render 계정/GitHub 원격에 실제 배포하거나 push하지 않았다. 사용자가 적용/배포해야 한다.
 - 연구 MVP 기준으로 API 계약을 새로 결정했다. 운영 전 이메일 인증/재설정, 보안 검토, 분산 rate limiting, DB migrations/백업, 수집 인증 및 동의·보존 정책, 기기 장애/오프라인·권한·회귀 테스트 필요.
+
+
+## 8. 내장 QA 로그인 제거 검증 (2026-12-02)
+
+기준 커밋: `origin/feature/backend`의 `4dfd2d5055066ec067b9d3c8424f273ddbdfe96a`.
+작업 시작 시 로컬 변경은 없었다. 기존 로컬 브랜치는 보존하고 `codex/remove-qa-login`에서 작업했다.
+
+- `src/behaviorQa`의 인증 제공자, 고정 계정, QA 로그인/가입/탈퇴 문구를 제거했다.
+- 기존 `src/productionAuth`의 서버 인증 제공자와 일반 화면 문구를 `src/main`으로 이동했다.
+- `qaLoginAvailable`, QA 로그인 안내, 홈의 QA 로그인 복귀 버튼 및 ViewModel 전환을 제거했다.
+- Gradle의 인증 소스 선택을 제거했다. `behaviorQa`, `QA_DIAGNOSTICS`, 별도 디버그 앱 ID 및 행동/알림 진단은 유지했다.
+- `AuthenticationRepository`, HTTP 인증, Keystore 세션 저장 및 행동 이벤트 전송 구현은 수정하지 않았다. 단위 테스트의 인증 대역도 유지했다.
+- `:app:assembleDebug`, `:app:testDebugUnitTest`, `:app:bundleRelease` 성공. Android 단위 테스트 153개, 실패/오류/건너뜀 0개.
+- 서버 기존 pytest: 임시 SQLite에서 11개 통과. 회원가입, 로그인, 토큰 갱신, 로그아웃, 탈퇴 및 이벤트 중복/횟수 검증 포함. Starlette/httpx 사용 중단 예고 경고 1개.
+- 최초 Gradle 데몬 연결 실패 후 `--no-daemon --max-workers=2 "-Dorg.gradle.jvmargs=-Xmx1536m -Dfile.encoding=UTF-8" "-Pkotlin.compiler.execution.strategy=in-process"`로 성공했다.
+- AAB: `app/build/outputs/bundle/release/app-release.aab`. 서버 주소 미설정, 업로드 키 서명 없음. Play 업로드용 최종 산출물이 아니다.
+- `python tools/audit-auth-artifact.py app/build/outputs/bundle/release/app-release.aab` 통과. 압축 해제된 모든 항목에서 제거한 구현명/자격증명/전용 문구를 UTF-8 및 UTF-16으로 검사했다. 상세 SHA-256과 검사 결과는 `qa-login-removal-aab-audit.json` 참조. 디버그 APK도 동일 검사 통과.
+- `-PbehaviorQa=true -PapiBaseUrl=https://auth-test.invalid`로 디버그 빌드와 단위 테스트 153개도 통과했다. 이 주소는 단위 테스트의 서버 인증 제공자 선택을 확인하기 위한 미사용 주소이며 실제 요청하지 않았다. 진단 옵션 활성 APK에도 QA 인증 흔적이 없었다(`qa-login-removal-diagnostics-audit.json`).
+- 실제 배포 서버 로그인, 앱 프로세스 재실행 후 Keystore 세션 복원, 서버에 행동 이벤트 도착 확인은 미검증이다. 연결된 ADB 기기가 없고 서버 주소/계정 정보도 대기 중이다. 단위 테스트의 저장소 재생성 검증은 실제 앱 재실행 검증을 대신하지 않는다.
+- 사용자 후속 지시에 따라 서버 정보 수령 및 실제 서버 검증 전 커밋/푸시는 보류한다. 서버 DB 계정 삭제와 Play Console 업로드는 수행하지 않았다.
+
+
+### 배포 서버 주소 적용 및 에뮬레이터 준비 (2026-12-02 KST)
+
+- 사용자 지정 서버: `https://clutch-alarm-api.onrender.com`. `-PapiBaseUrl`로만 전달하고 `behaviorQa=true`는 사용하지 않았다.
+- `:app:assembleDebug :app:testDebugUnitTest :app:bundleRelease` 성공. 단위 테스트 153개, 실패/오류/건너뜀 0개.
+- APK 및 AAB의 DEX에서 지정 서버 주소 포함, 서버 인증 구현 포함, 제거 대상 QA 인증 흔적 없음 확인. `qa-login-removal-device-apk-audit.json`, 갱신된 `qa-login-removal-aab-audit.json` 참조.
+- 현재 AAB는 배포 주소가 적용됐지만 업로드 키 서명은 없다(`jarsigner -verify`: unsigned). Play Console 업로드 미수행.
+- 17:06:10 KST PC에서 `/health` 재시도 결과 HTTP 403, HTML Cloudflare 확인 페이지. JSON health 성공으로 간주하지 않는다. 에뮬레이터 브라우저는 첫 실행 화면으로 인해 health 응답 미확인.
+- 17:07 KST `Medium_Phone` / `emulator-5554` / Android 16(API 36)에 `adb install -r` 성공. 기존 서명으로 업데이트됐고 앱/데이터를 삭제하지 않았다. 설치된 앱 ID `com.clutchalarm.app`, `QA_DIAGNOSTICS=false`, 지정 API 주소 확인.
+- 로그인 화면을 열어 사용자 직접 계정 입력을 기다린다. 계정 식별자와 로그인 실행 시간은 입력 완료 후 기록하며 비밀번호는 수집·저장하지 않는다.
+- 실제 로그인, 프로세스 종료 후 세션 복원, 행동 이벤트 4종의 앱 API 응답은 아직 미확인. 서버 DB/관리 조회 권한이 제공되지 않아 서버 저장 결과는 별도로 미확인 상태다. API ACK를 서버 DB 직접 조회 결과로 대체하지 않는다.
+- 원격 fetch 후 `origin/feature/backend`는 여전히 `4dfd2d5055066ec067b9d3c8424f273ddbdfe96a`. 실제 검증 통과 조건이 충족되지 않아 커밋/푸시하지 않았다.

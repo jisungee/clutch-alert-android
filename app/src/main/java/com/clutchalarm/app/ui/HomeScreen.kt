@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 internal fun HomeScreen(state: GameListState, onShowGames: () -> Unit, modifier: Modifier = Modifier,
-    teamName: String? = null, onQaReturnToLogin: (() -> Unit)? = null,
+    teamName: String? = null,
     onOpenRecommended: () -> Unit = {}) {
     val palette = LocalTeamPalette.current
     val team = com.clutchalarm.app.domain.model.KboTeams.all.firstOrNull { it.name == teamName }
@@ -72,9 +72,6 @@ internal fun HomeScreen(state: GameListState, onShowGames: () -> Unit, modifier:
                 Text("알림창에서 클러치알림을 누르면 해당 상세로 돌아옵니다. 알림이 꺼져 있어도 경기 재생은 가능해요.",
                     color = ink, style = MaterialTheme.typography.bodySmall)
             }
-        }
-        if (onQaReturnToLogin != null) BuildUiContent.homeLoginLabel?.let { label ->
-            TextButton(onClick = onQaReturnToLogin) { Text(label, color = ink) }
         }
     }
 }

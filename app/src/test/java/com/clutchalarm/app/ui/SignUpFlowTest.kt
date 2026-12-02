@@ -120,17 +120,10 @@ class SignUpFlowTest {
         }
     }
 
-    @Test fun qaRegistrationIsIsolatedAndProductionProviderMatchesConfiguration() = runTest {
+    @Test fun productionProviderMatchesConfigurationWithoutLiveRegistration() = runTest {
         val repo = AuthenticationProvider.create()
-        if (!com.clutchalarm.app.BuildConfig.DEBUG) assertFalse(AuthenticationProvider.qaLoginAvailable)
         val email = "new-${UUID.randomUUID()}@example.com"
-        if (AuthenticationProvider.qaLoginAvailable) {
-            assertEquals(RegistrationResult.Success, repo.signUp(email, "password1"))
-            assertEquals(RegistrationResult.Failure(RegistrationFailure.EMAIL_IN_USE), repo.signUp(email.uppercase(), "password2"))
-            assertEquals(AuthenticationResult.Success, AuthenticationProvider.create().signIn(email, "password1"))
-            assertEquals(AuthenticationResult.Failure(AuthenticationFailure.INVALID_CREDENTIALS), repo.signIn(email, "password2"))
-            assertEquals(AuthenticationResult.Success, repo.signIn("qa@example.com", "clutch-qa"))
-        } else if (com.clutchalarm.app.BuildConfig.API_BASE_URL.isNotBlank()) {
+        if (com.clutchalarm.app.BuildConfig.API_BASE_URL.isNotBlank()) {
             // Real signup is covered by a fake transport, never a production DB write.
             assertTrue(repo is HttpAuthenticationRepository)
         } else {

@@ -55,10 +55,10 @@ fun GameApp(
         val signUp by loginViewModel.signUpState.collectAsStateWithLifecycle()
         BackHandler(enabled = showSignUp) { loginViewModel.closeSignUp() }
         ClutchTheme() {
-            if (showSignUp) SignUpScreen(signUp, loginViewModel.qaLoginAvailable, loginViewModel::setSignUpEmail,
+            if (showSignUp) SignUpScreen(signUp, loginViewModel::setSignUpEmail,
                 loginViewModel::setSignUpPassword, loginViewModel::setSignUpConfirmation, loginViewModel::signUp,
                 loginViewModel::closeSignUp)
-            else LoginScreen(login, loginViewModel.qaLoginAvailable, loginViewModel::setEmail,
+            else LoginScreen(login, loginViewModel::setEmail,
                 loginViewModel::setPassword, loginViewModel::login, loginViewModel::openSignUp)
         }
         return
@@ -215,7 +215,6 @@ fun GameApp(
                 null -> when (mainScreen) {
                     MainScreen.HOME -> HomeScreen(games, viewModel::showGames, content,
                         KboTeams.find(settings.preferences?.preferredTeamId)?.name,
-                        if (loginViewModel.qaLoginAvailable) loginViewModel::returnToLoginForQa else null,
                         onOpenRecommended = viewModel::openRecommendedGame)
                     MainScreen.GAMES -> GameSelectionScreen(games, viewModel::selectGame, viewModel::loadGames, inset, settings.preferences?.preferredTeamId)
                     MainScreen.MY_PAGE -> MyPageScreen(

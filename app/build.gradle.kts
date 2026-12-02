@@ -27,15 +27,9 @@ android {
         vectorDrawables.useSupportLibrary = true
     }
 
-    // QA success code is absent from ordinary debug AND all release builds.
-    sourceSets.getByName("debug").java.srcDir(
-        if (providers.gradleProperty("behaviorQa").orNull == "true") "src/behaviorQa/java" else "src/productionAuth/java",
-    )
-    sourceSets.getByName("release").java.srcDir("src/productionAuth/java")
-
     buildTypes {
         getByName("debug") {
-            // QA identity is debug-only; even an opt-in release keeps production identity.
+            // Optional behavior diagnostics retain their own debug app identity.
             if (providers.gradleProperty("behaviorQa").orNull == "true") {
                 applicationIdSuffix = ".behaviorqa"
                 versionNameSuffix = "-behaviorqa"

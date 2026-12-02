@@ -3,7 +3,6 @@ package com.clutchalarm.app.ui
 import androidx.lifecycle.viewModelScope
 import com.clutchalarm.app.auth.*
 import java.io.IOException
-import java.util.UUID
 import kotlinx.coroutines.*
 import kotlinx.coroutines.test.*
 import org.junit.Assert.*
@@ -118,34 +117,19 @@ class AccountFlowTest {
         }
     }
 
-    @Test fun qaAccountFlowAndUnauthenticatedProductionAccountAreIsolated() = runTest {
+    @Test fun unauthenticatedProductionAccountNeverContactsServer() = runTest {
         val store = InMemorySessionStore()
         val repo = AuthenticationProvider.create(store)
-        val email = "account-${UUID.randomUUID()}@example.com"
-        if (AuthenticationProvider.qaLoginAvailable) {
-            assertEquals(RegistrationResult.Success, repo.signUp(email, "password1"))
-            assertEquals(AuthenticationResult.Success, repo.signIn(email, "password1"))
-            val recreated = AuthenticationProvider.create(store)
-            assertEquals(SessionRestoreResult.Authenticated, recreated.restoreSession())
-            assertEquals(AccountProfileResult.Available(AccountProfile(email)), recreated.currentAccount())
-            assertEquals(SessionRestoreResult.Authenticated, recreated.refreshSession())
-            assertEquals(email, store.read()!!.accountEmail)
-            assertEquals(AccountDeletionResult.Success, recreated.deleteAccount())
-            assertEquals(AuthenticationResult.Failure(AuthenticationFailure.INVALID_CREDENTIALS), repo.signIn(email, "password1"))
-            assertTrue(recreated.restoreSession() is SessionRestoreResult.Invalidated)
+        val expected = if (com.clutchalarm.app.BuildConfig.API_BASE_URL.isNotBlank()) {
+            assertTrue(repo is HttpAuthenticationRepository)
+            AccountFailure.REAUTH_REQUIRED
         } else {
-            assertFalse(com.clutchalarm.app.BuildConfig.DEBUG && AuthenticationProvider.qaLoginAvailable)
-            val expected = if (com.clutchalarm.app.BuildConfig.API_BASE_URL.isNotBlank()) {
-                assertTrue(repo is HttpAuthenticationRepository)
-                AccountFailure.REAUTH_REQUIRED
-            } else {
-                assertTrue(repo is UnavailableAuthenticationRepository)
-                AccountFailure.NOT_CONFIGURED
-            }
-            // No credential is present; neither call should contact the server.
-            assertEquals(AccountProfileResult.Failure(expected), repo.currentAccount())
-            assertEquals(AccountDeletionResult.Failure(expected), repo.deleteAccount())
+            assertTrue(repo is UnavailableAuthenticationRepository)
+            AccountFailure.NOT_CONFIGURED
         }
+        // No credential is present; neither call should contact the server.
+        assertEquals(AccountProfileResult.Failure(expected), repo.currentAccount())
+        assertEquals(AccountDeletionResult.Failure(expected), repo.deleteAccount())
     }
 
     private suspend fun TestScope.withModel(repo: AuthenticationRepository, onLogout: () -> Unit = {},

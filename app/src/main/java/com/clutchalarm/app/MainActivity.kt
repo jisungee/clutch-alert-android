@@ -70,7 +70,7 @@ class MainActivity : ComponentActivity() {
     private val loginViewModel by viewModels<LoginViewModel> {
         viewModelFactory {
             initializer {
-                LoginViewModel(AuthenticationProvider.create(AndroidSessionStore(applicationContext)), AuthenticationProvider.qaLoginAvailable,
+                LoginViewModel(AuthenticationProvider.create(AndroidSessionStore(applicationContext)),
                     gameViewModel::onLoginCompleted, gameViewModel::onSessionUnavailable, gameViewModel::onLoggedOut,
                     sessionEvent = { if (BuildConfig.DEBUG) Log.i("ClutchSession", it) })
             }

@@ -27,7 +27,6 @@ import com.clutchalarm.app.auth.SessionInvalidReason
 @Composable
 internal fun LoginScreen(
     state: LoginState,
-    qaLoginAvailable: Boolean,
     onEmail: (String) -> Unit,
     onPassword: (String) -> Unit,
     onLogin: () -> Unit,
@@ -78,11 +77,6 @@ internal fun LoginScreen(
             }
             ClutchOutlinedButton(onClick = onSignUp, enabled = !state.busy, modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp)) { Text("회원가입") }
-            if (qaLoginAvailable) BuildUiContent.loginHint?.let { hint ->
-                Surface(shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.primaryContainer) {
-                    Text(hint, Modifier.fillMaxWidth().padding(16.dp), style = MaterialTheme.typography.bodySmall)
-                }
-            }
         }
     }
 }

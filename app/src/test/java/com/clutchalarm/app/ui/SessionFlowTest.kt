@@ -111,14 +111,10 @@ class SessionFlowTest {
         }
     }
 
-    @Test fun onlyQaProviderCanRestoreQaSessionAndRefreshKeepsNoPassword() = runTest {
+    @Test fun productionProviderNeverAcceptsLegacyQaSession() = runTest {
         val store = InMemorySessionStore().apply { write(StoredSession("qa-session:test", System.currentTimeMillis() + 60_000)) }
         val repo = AuthenticationProvider.create(store)
-        if (AuthenticationProvider.qaLoginAvailable) {
-            assertEquals(SessionRestoreResult.Authenticated, repo.restoreSession())
-            assertEquals(SessionRestoreResult.Authenticated, repo.refreshSession())
-            assertTrue(store.read()!!.credential.startsWith("qa-session:"))
-        } else if (com.clutchalarm.app.BuildConfig.API_BASE_URL.isNotBlank()) {
+        if (com.clutchalarm.app.BuildConfig.API_BASE_URL.isNotBlank()) {
             assertTrue(repo is HttpAuthenticationRepository)
             // QA credentials have no server refresh token and must not be accepted.
             val invalid = SessionRestoreResult.Invalidated(SessionInvalidReason.LOCAL_DATA_INVALID)

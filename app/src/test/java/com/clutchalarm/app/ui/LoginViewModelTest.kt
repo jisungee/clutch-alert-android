@@ -78,26 +78,15 @@ class LoginViewModelTest {
             fill(model)
             model.login()
             runCurrent()
-            assertFalse(model.qaLoginAvailable)
             assertFalse(model.state.value.authenticated)
             assertEquals(AuthenticationFailure.NOT_CONFIGURED, model.state.value.error)
-        }
-    }
-
-    @Test fun qaReturnIsNotEnabledForProductionAuthentication() = runTest {
-        withModel(AuthenticationRepository { _, _ -> AuthenticationResult.Success }) { model ->
-            fill(model)
-            model.login()
-            runCurrent()
-            model.returnToLoginForQa()
-            assertTrue(model.state.value.authenticated)
         }
     }
 
     @Test fun loginHomeLoginHomeAndRepeatedResumeDoNotDuplicateAppOpen() = runTest {
         val events = mutableListOf<BehaviorEvent>()
         val process = ProcessAppOpen(BehaviorEventRecorder { events.add(it) })
-        withModel(AuthenticationRepository { _, _ -> AuthenticationResult.Success }, qa = true) { model ->
+        withModel(AuthenticationRepository { _, _ -> AuthenticationResult.Success }) { model ->
             repeat(2) {
                 process.onScreenVisible() // login root resumed
                 fill(model)
@@ -105,7 +94,9 @@ class LoginViewModelTest {
                 runCurrent()
                 assertTrue(model.state.value.authenticated)
                 process.onScreenVisible() // home resumed / rotation
-                model.returnToLoginForQa()
+                model.requestLogout()
+                model.confirmLogout()
+                runCurrent()
                 assertFalse(model.state.value.authenticated)
                 assertEquals("", model.state.value.password)
             }
@@ -114,12 +105,8 @@ class LoginViewModelTest {
     }
 
     @Test fun selectedBuildProviderMatchesConfigurationWithoutLiveRequests() = runTest {
-        if (!com.clutchalarm.app.BuildConfig.DEBUG) assertFalse(AuthenticationProvider.qaLoginAvailable)
         val repo = AuthenticationProvider.create(InMemorySessionStore())
-        if (AuthenticationProvider.qaLoginAvailable) {
-            assertEquals(AuthenticationResult.Success, repo.signIn("qa@example.com", "clutch-qa"))
-            assertTrue(repo.signIn("qa@example.com", "wrong") is AuthenticationResult.Failure)
-        } else if (com.clutchalarm.app.BuildConfig.API_BASE_URL.isNotBlank()) {
+        if (com.clutchalarm.app.BuildConfig.API_BASE_URL.isNotBlank()) {
             // Never send QA credentials to a deployed service from a unit test.
             assertTrue(repo is HttpAuthenticationRepository)
             assertEquals(SessionRestoreResult.SignedOut, repo.restoreSession())
@@ -134,10 +121,10 @@ class LoginViewModelTest {
         model.setPassword("clutch-qa")
     }
 
-    private suspend fun TestScope.withModel(repo: AuthenticationRepository, qa: Boolean = false,
+    private suspend fun TestScope.withModel(repo: AuthenticationRepository,
         onSuccess: () -> Unit = {}, block: suspend TestScope.(LoginViewModel) -> Unit) {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
-        val model = LoginViewModel(repo, qa, onSuccess, restoreOnStart = false)
+        val model = LoginViewModel(repo, onSuccess, restoreOnStart = false)
         try { block(model) } finally { model.viewModelScope.cancel(); runCurrent(); Dispatchers.resetMain() }
     }
 }

@@ -49,7 +49,6 @@ data class LoginState(
 
 class LoginViewModel(
     private val repository: AuthenticationRepository,
-    val qaLoginAvailable: Boolean = false,
     private val onAuthenticated: () -> Unit = {},
     private val onSessionUnavailable: () -> Unit = {},
     private val onLoggedOut: () -> Unit = {},
@@ -290,12 +289,4 @@ class LoginViewModel(
         }
     }
 
-    /** QA-only screen transition, not a production sign-out or persistent session implementation. */
-    fun returnToLoginForQa() {
-        if (qaLoginAvailable && state.value.sessionPhase == SessionPhase.IDLE && !state.value.busy && !signUpState.value.busy) {
-            accountGeneration++
-            mutableState.value = LoginState()
-            closeSignUp()
-        }
-    }
 }

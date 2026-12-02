@@ -1,0 +1,9 @@
+{
+  "artifact": "D:\\GitHub\\clutch-alert-android\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+  "sha256": "8ecdb701843c8247bf6ad046611db3fcf522f7a4a6e47867d4d67be459548185",
+  "entries_checked": 169,
+  "dex_files": 10,
+  "server_auth_present": true,
+  "forbidden_matches": [],
+  "passed": true
+}

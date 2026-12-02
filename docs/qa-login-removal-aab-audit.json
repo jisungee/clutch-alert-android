@@ -1,0 +1,11 @@
+{
+  "artifact": "D:\\GitHub\\clutch-alert-android\\app\\build\\outputs\\bundle\\release\\app-release.aab",
+  "sha256": "44141bb7fb0a2acbe34d4637be5a3014b3075209220ffd1c66480b0d722a24f6",
+  "entries_checked": 170,
+  "dex_files": 4,
+  "server_auth_present": true,
+  "expected_origin": "https://clutch-alarm-api.onrender.com",
+  "expected_origin_present": true,
+  "forbidden_matches": [],
+  "passed": true
+}
