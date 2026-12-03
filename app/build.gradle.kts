@@ -23,13 +23,13 @@ android {
     defaultConfig {
         buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
         applicationId = "com.clutchalarm.app"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
         manifestPlaceholders["appLabel"] = "@string/app_name"
         vectorDrawables.useSupportLibrary = true
-    }
+}
 
     // 정식 배포용 릴리스 서명 설정
     signingConfigs {
