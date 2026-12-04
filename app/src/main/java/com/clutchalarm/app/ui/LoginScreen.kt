@@ -77,6 +77,8 @@ internal fun LoginScreen(
             }
             ClutchOutlinedButton(onClick = onSignUp, enabled = !state.busy, modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp)) { Text("회원가입") }
+            
+            PrivacyPolicyLink(Modifier.fillMaxWidth())
         }
     }
 }

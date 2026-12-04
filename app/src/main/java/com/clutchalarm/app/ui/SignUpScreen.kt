@@ -82,6 +82,9 @@ internal fun SignUpScreen(
             }
             ClutchOutlinedButton(onClick = onBack, enabled = !state.busy, modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp)) { Text("로그인으로 돌아가기") }
+
+            PrivacyPolicyLink(Modifier.fillMaxWidth())
+            
             Spacer(Modifier.height(16.dp))
         }
     }

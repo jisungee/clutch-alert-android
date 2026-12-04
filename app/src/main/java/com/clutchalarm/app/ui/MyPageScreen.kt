@@ -74,6 +74,13 @@ internal fun MyPageScreen(
             }
             Surface(shape = ClutchStyle.card, color = MaterialTheme.colorScheme.surface) {
                 Column {
+                    PrivacyPolicyLink(Modifier.fillMaxWidth())
+
+                    HorizontalDivider(
+                        Modifier.padding(horizontal = 20.dp),
+                        color = MaterialTheme.colorScheme.outlineVariant
+                    )
+
                     MyPageSettingRow("회원 탈퇴", null, MyPageIcon.DELETE, onDeleteAccount,
                         enabled = email != null && !accountLoading)
                     HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = MaterialTheme.colorScheme.outlineVariant)
