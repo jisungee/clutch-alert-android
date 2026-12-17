@@ -25,8 +25,8 @@ android {
         applicationId = "com.clutchalarm.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.1.2"
+        versionCode = 4
+        versionName = "0.1.3"
         manifestPlaceholders["appLabel"] = "@string/app_name"
         vectorDrawables.useSupportLibrary = true
 }
@@ -59,13 +59,27 @@ android {
             )
         }
 
+        
         getByName("release") {
-            // 정식 배포용 서명 적용
+            // 기존 정식 배포용 서명키 유지
             signingConfig = signingConfigs.getByName("release")
 
-            // QA 진단 기능 비활성화
+            // R8 코드 최적화 및 난독화 활성화
+            isMinifyEnabled = true
+
+            // 사용하지 않는 리소스 제거
+            isShrinkResources = true
+
+            // 코드 최적화 규칙 적용
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )       
+
+            // 기존 QA 진단 기능 비활성화 유지
             buildConfigField("boolean", "QA_DIAGNOSTICS", "false")
         }
+
     }
 
     buildFeatures {
